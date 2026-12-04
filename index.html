@@ -21,7 +21,7 @@
   .hero{padding:64px 0 48px;text-align:center;background:linear-gradient(135deg,#efe3c8,#faf7f1)}
   .hero h1{margin:0 0 12px;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--accent)}
   .hero p{margin:0 auto;max-width:620px;color:var(--muted)}
-  .btn{display:inline-block;margin:18px 6px 0;padding:11px 20px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}
+  .btn{display:inline-block;margin:18px 6px 0;padding:11px 20px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-family:inherit;font-size:1rem}
   .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
   section{padding:48px 0;border-bottom:1px solid var(--line)}
   section:last-of-type{border-bottom:0}
@@ -33,8 +33,21 @@
   th{background:#f4ecdb;color:var(--accent)}
   .muted{color:var(--muted);font-size:.92rem}
   .map{width:100%;height:340px;border:0;border-radius:14px;margin-top:14px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .tabs button{padding:7px 14px;border-radius:999px;border:1px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer;font-family:inherit}
+  .tabs button.on{background:var(--accent);color:#fff}
+  .post{border-top:1px solid var(--line);padding:14px 0}
+  .post:first-child{border-top:0}
+  .post h3{margin:0 0 4px;font-size:1.05rem}
+  .post .body{white-space:pre-wrap;margin:6px 0 0}
+  .post a.file{color:var(--accent);font-weight:700}
+  form.write{display:grid;gap:10px;margin-top:18px}
+  form.write input,form.write select,form.write textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
+  form.write textarea{min-height:110px;resize:vertical}
+  form.write .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #board-msg{margin-top:8px;font-weight:700}
   footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;text-align:center;background:#fffdf7}
-  @media (max-width:640px){body{font-size:16px}section{padding:36px 0}}
+  @media (max-width:640px){body{font-size:16px}section{padding:36px 0}form.write .row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -64,6 +77,19 @@ const CHURCH = {
   mapQuery: '○○시 ○○로 00',   // 지도 검색어 (주소)
   bank: '○○은행 000-000000-00000 (예금주 ○○교회)'
 };
+
+// 게시판 웹 앱 주소 (Apps Script 배포 URL)
+const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxrNP7_L54tJErYABrWQJO-4ZJYG7JEc8KxTPiujW3QK3YZdw/exec';
+
+// 게시판 종류 (code.gs의 ALLOWED_BOARDS와 같아야 합니다)
+const BOARDS = [
+  { key: 'service',  name: '예배 안내' },
+  { key: 'bulletin', name: '주보' },
+  { key: 'photo',    name: '사진' },
+  { key: 'music',    name: '음악' },
+  { key: 'articles', name: '좋은 글' },
+  { key: 'files',    name: '파일 공유' }
+];
 </script>
 
 <header class="site">
@@ -74,6 +100,7 @@ const CHURCH = {
         <li><a href="#about">교회소개</a></li>
         <li><a href="#worship">예배안내</a></li>
         <li><a href="#today">오늘의 예배</a></li>
+        <li><a href="#board">게시판</a></li>
         <li><a href="#visit">오시는 길</a></li>
         <li><a href="#contact">문의</a></li>
       </ul>
@@ -128,6 +155,30 @@ const CHURCH = {
   </div>
 </section>
 
+<section id="board">
+  <div class="wrap">
+    <h2>게시판</h2>
+    <div class="tabs" id="board-tabs"></div>
+    <div class="card">
+      <div id="board-list"><p class="muted">불러오는 중입니다...</p></div>
+    </div>
+
+    <h3 style="margin-top:28px;color:var(--accent)">글 쓰기</h3>
+    <form class="write" id="write-form">
+      <select id="f-board"></select>
+      <input id="f-title" maxlength="120" placeholder="제목" required>
+      <div class="row">
+        <input id="f-author" maxlength="40" placeholder="이름">
+        <input id="f-password" type="password" minlength="4" maxlength="30" placeholder="수정·삭제용 비밀번호 (4자 이상)" required>
+      </div>
+      <input id="f-link" maxlength="500" placeholder="링크 주소 (선택)">
+      <textarea id="f-body" maxlength="5000" placeholder="내용"></textarea>
+      <div><button class="btn" type="submit">등록하기</button></div>
+      <div id="board-msg"></div>
+    </form>
+  </div>
+</section>
+
 <section id="visit">
   <div class="wrap">
     <h2>오시는 길</h2>
@@ -172,6 +223,126 @@ const CHURCH = {
     'https://www.google.com/maps?q=' + encodeURIComponent(CHURCH.mapQuery) + '&output=embed';
   document.getElementById('foot').textContent =
     CHURCH.name + ' · ' + CHURCH.address + ' · ' + CHURCH.phone + ' · © ' + CHURCH.name;
+</script>
+
+<script>
+  // ===== 게시판 =====
+  let currentBoard = BOARDS[0].key;
+  const tabs = document.getElementById('board-tabs');
+  const sel = document.getElementById('f-board');
+  const listEl = document.getElementById('board-list');
+  const msgEl = document.getElementById('board-msg');
+
+  BOARDS.forEach(b => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = b.name;
+    btn.dataset.key = b.key;
+    btn.onclick = () => selectBoard(b.key);
+    tabs.appendChild(btn);
+    const opt = document.createElement('option');
+    opt.value = b.key;
+    opt.textContent = b.name;
+    sel.appendChild(opt);
+  });
+
+  function selectBoard(key) {
+    currentBoard = key;
+    sel.value = key;
+    [...tabs.children].forEach(b => b.classList.toggle('on', b.dataset.key === key));
+    loadPosts();
+  }
+
+  // 글 목록 (조회는 GET, 화면에 넣을 때는 textContent만 사용)
+  async function loadPosts() {
+    listEl.innerHTML = '<p class="muted">불러오는 중입니다...</p>';
+    try {
+      const res = await fetch(API_URL + '?board=' + encodeURIComponent(currentBoard));
+      const rows = await res.json();
+      if (!Array.isArray(rows)) throw new Error(rows.error || '응답 오류');
+      if (rows.length === 0) {
+        listEl.innerHTML = '<p class="muted">아직 올라온 글이 없습니다.</p>';
+        return;
+      }
+      listEl.innerHTML = '';
+      rows.forEach(r => {
+        const post = document.createElement('div');
+        post.className = 'post';
+        const h3 = document.createElement('h3');
+        h3.textContent = r.title;
+        post.appendChild(h3);
+        const meta = document.createElement('div');
+        meta.className = 'muted';
+        const date = new Date(Number(r.createdAt));
+        meta.textContent = (r.author || '익명') + ' · ' +
+          date.toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul' });
+        post.appendChild(meta);
+        if (r.body) {
+          const body = document.createElement('p');
+          body.className = 'body';
+          body.textContent = r.body;
+          post.appendChild(body);
+        }
+        if (r.link) {
+          const a = document.createElement('a');
+          a.href = r.link; a.target = '_blank'; a.rel = 'noopener';
+          a.textContent = '링크 열기';
+          a.className = 'file';
+          a.style.display = 'inline-block';
+          a.style.marginTop = '6px';
+          post.appendChild(a);
+        }
+        if (r.fileUrl) {
+          const f = document.createElement('a');
+          f.href = r.fileUrl; f.target = '_blank'; f.rel = 'noopener';
+          f.className = 'file';
+          f.style.display = 'block';
+          f.textContent = '첨부: ' + (r.fileName || '파일 받기');
+          post.appendChild(f);
+        }
+        listEl.appendChild(post);
+      });
+    } catch (err) {
+      listEl.innerHTML = '';
+      const p = document.createElement('p');
+      p.className = 'muted';
+      p.textContent = '게시글을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
+      listEl.appendChild(p);
+    }
+  }
+
+  // 글 등록 (Apps Script는 text/plain으로 보내야 CORS 문제가 없습니다)
+  document.getElementById('write-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const payload = {
+      board: sel.value,
+      title: document.getElementById('f-title').value.trim(),
+      author: document.getElementById('f-author').value.trim(),
+      password: document.getElementById('f-password').value,
+      link: document.getElementById('f-link').value.trim(),
+      body: document.getElementById('f-body').value
+    };
+    msgEl.style.color = 'var(--muted)';
+    msgEl.textContent = '등록 중입니다...';
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || '등록 실패');
+      msgEl.style.color = 'var(--accent)';
+      msgEl.textContent = '등록되었습니다.';
+      e.target.reset();
+      selectBoard(payload.board);
+    } catch (err) {
+      msgEl.style.color = '#a33';
+      msgEl.textContent = '등록하지 못했습니다: ' + err.message;
+    }
+  });
+
+  selectBoard(currentBoard);
 </script>
 </body>
 </html>
