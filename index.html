@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>○○교회 홈페이지</title>
+<meta name="description" content="○○교회 홈페이지입니다. 예배 안내, 교회 소식, 오시는 길을 확인하실 수 있습니다.">
+<style>
+  :root{--accent:#7a5c2e;--accent2:#b08a4f;--bg:#faf7f1;--card:#fff;--ink:#2b2418;--muted:#6b6357;--line:#e6dccb}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:17px}
+  a{color:inherit}
+  .wrap{max-width:980px;margin:0 auto;padding:0 18px}
+  header.site{position:sticky;top:0;z-index:50;background:#fffdf7;border-bottom:1px solid var(--line)}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  .brand{font-weight:800;font-size:1.15rem;color:var(--accent);text-decoration:none}
+  nav ul{list-style:none;display:flex;gap:6px;margin:0;padding:0;flex-wrap:wrap}
+  nav a{display:inline-block;padding:7px 12px;border-radius:999px;text-decoration:none;font-size:.92rem;color:var(--ink)}
+  nav a:hover{background:#f1e8d6}
+  .hero{padding:64px 0 48px;text-align:center;background:linear-gradient(135deg,#efe3c8,#faf7f1)}
+  .hero h1{margin:0 0 12px;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--accent)}
+  .hero p{margin:0 auto;max-width:620px;color:var(--muted)}
+  .btn{display:inline-block;margin:18px 6px 0;padding:11px 20px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}
+  .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+  section{padding:48px 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:0}
+  h2{margin:0 0 18px;font-size:1.5rem;color:var(--accent)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+  th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
+  th{background:#f4ecdb;color:var(--accent)}
+  .muted{color:var(--muted);font-size:.92rem}
+  .map{width:100%;height:340px;border:0;border-radius:14px;margin-top:14px}
+  footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;text-align:center;background:#fffdf7}
+  @media (max-width:640px){body{font-size:16px}section{padding:36px 0}}
+</style>
+</head>
+<body>
+
+<!--
+  ===== 교회 정보 설정 (이 부분만 바꾸면 됩니다) =====
+  ○○ 로 된 곳을 교회 정보로 바꾸세요.
+-->
+<script>
+const CHURCH = {
+  name: '○○교회',
+  pastor: '○○○ 담임목사',
+  intro: '○○교회는 말씀 위에 세워진 교회입니다. 예배와 기도, 교제와 섬김을 통해 하나님을 기쁘시게 하는 공동체를 지향합니다.',
+  vision: '말씀 중심, 기도 중심, 사랑 중심의 교회',
+  // 예배 시간 (표로 나옵니다)
+  services: [
+    { name: '주일 오전 예배', time: '주일 오전 11:00', place: '본당' },
+    { name: '수요 저녁 예배', time: '수요일 오후 7:30', place: '본당' },
+    { name: '새벽 기도회', time: '매일 오전 5:30', place: '기도실' }
+  ],
+  // 유튜브 실시간 방송 (채널 페이지 주소). 없으면 '' 으로 두세요.
+  youtubeLive: '',
+  // 주보 파일 주소 (구글 드라이브 공유 링크 등). 없으면 '' 으로 두세요.
+  bulletin: '',
+  address: '○○시 ○○로 00',
+  phone: '000-000-0000',
+  mapQuery: '○○시 ○○로 00',   // 지도 검색어 (주소)
+  bank: '○○은행 000-000000-00000 (예금주 ○○교회)'
+};
+</script>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" id="top"><script>document.write(CHURCH.name)</script></a>
+    <nav>
+      <ul>
+        <li><a href="#about">교회소개</a></li>
+        <li><a href="#worship">예배안내</a></li>
+        <li><a href="#today">오늘의 예배</a></li>
+        <li><a href="#visit">오시는 길</a></li>
+        <li><a href="#contact">문의</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1><script>document.write(CHURCH.name + '에 오신 것을 환영합니다')</script></h1>
+    <p><script>document.write(CHURCH.vision)</script></p>
+    <a class="btn" href="#worship">예배 안내 보기</a>
+    <a class="btn ghost" href="#visit">오시는 길</a>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <h2>교회 소개</h2>
+    <div class="card">
+      <p><script>document.write(CHURCH.intro)</script></p>
+      <p class="muted"><script>document.write(CHURCH.pastor)</script></p>
+    </div>
+  </div>
+</section>
+
+<section id="worship">
+  <div class="wrap">
+    <h2>예배 안내</h2>
+    <table>
+      <thead><tr><th>예배</th><th>시간</th><th>장소</th></tr></thead>
+      <tbody id="svc-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="today">
+  <div class="wrap">
+    <h2>오늘의 예배</h2>
+    <div class="grid">
+      <div class="card">
+        <h3 style="margin-top:0">실시간 예배</h3>
+        <p class="muted">예배 시간에 실시간으로 함께 드릴 수 있습니다.</p>
+        <p><a class="btn" id="live-link" href="#" target="_blank" rel="noopener">실시간 예배 보기</a></p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">주보</h3>
+        <p class="muted">이번 주 주보를 확인하실 수 있습니다.</p>
+        <p><a class="btn ghost" id="bulletin-link" href="#" target="_blank" rel="noopener">주보 보기</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <h2>오시는 길</h2>
+    <div class="card">
+      <p><strong>주소</strong> <span id="addr"></span></p>
+      <p><strong>전화</strong> <span id="tel"></span></p>
+    </div>
+    <iframe class="map" id="map" title="교회 위치" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>문의 · 헌금</h2>
+    <div class="card">
+      <p>궁금하신 점은 교회로 전화 주세요.</p>
+      <p class="muted">헌금 계좌: <span id="bank"></span></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div id="foot"></div>
+  </div>
+</footer>
+
+<script>
+  // 예배 표 채우기
+  document.getElementById('svc-body').innerHTML = CHURCH.services.map(s =>
+    `<tr><td>${s.name}</td><td>${s.time}</td><td>${s.place}</td></tr>`).join('');
+  // 실시간 예배 / 주보 링크 (주소가 없으면 버튼을 숨깁니다)
+  const live = document.getElementById('live-link');
+  if (CHURCH.youtubeLive) live.href = CHURCH.youtubeLive; else live.style.display = 'none';
+  const bul = document.getElementById('bulletin-link');
+  if (CHURCH.bulletin) bul.href = CHURCH.bulletin; else bul.style.display = 'none';
+  // 주소, 전화, 계좌, 지도
+  document.getElementById('addr').textContent = CHURCH.address;
+  document.getElementById('tel').textContent = CHURCH.phone;
+  document.getElementById('bank').textContent = CHURCH.bank;
+  document.getElementById('map').src =
+    'https://www.google.com/maps?q=' + encodeURIComponent(CHURCH.mapQuery) + '&output=embed';
+  document.getElementById('foot').textContent =
+    CHURCH.name + ' · ' + CHURCH.address + ' · ' + CHURCH.phone + ' · © ' + CHURCH.name;
+</script>
+</body>
+</html>
