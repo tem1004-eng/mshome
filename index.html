@@ -27,7 +27,8 @@
   .brand{display:inline-flex;flex:none;align-items:center;gap:8px;font-weight:800;font-size:1.1rem;color:#fff;text-decoration:none;padding:9px 16px 9px 12px;border-radius:14px;background:linear-gradient(135deg,var(--indigo),var(--violet));box-shadow:0 6px 16px -6px rgba(79,70,229,.55);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
   .brand:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 12px 24px -8px rgba(79,70,229,.6)}
   .brand svg{width:18px;height:18px;flex:none}
-  nav ul{list-style:none;display:flex;gap:6px;margin:0;padding:0;flex-wrap:wrap;justify-content:flex-start}
+  nav{flex:1 1 0;min-width:0}
+  nav ul{list-style:none;display:flex;gap:6px;margin:0;padding:0;flex-wrap:wrap;justify-content:center;justify-content:safe center}
   nav a{position:relative;display:inline-block;padding:8px 14px;border-radius:12px;text-decoration:none;font-size:.9rem;font-weight:600;color:#fff;background:var(--c,var(--accent));box-shadow:0 4px 12px -6px var(--c,var(--accent));transition:transform .25s var(--ease),box-shadow .25s var(--ease),filter .25s}
   nav a:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 10px 20px -8px var(--c,var(--accent))}
   nav a.active{outline:2px solid var(--c);outline-offset:3px}
@@ -50,8 +51,9 @@
   @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-24px) scale(1.06)}66%{transform:translate(-24px,18px) scale(.96)}}
   .hero .wrap{position:relative;z-index:1}
   .hero h1{margin:0 0 8px;font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:800;letter-spacing:-.01em;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.2)}
-  .hero h1 .word{display:inline-block;opacity:0;transform:translateY(24px);animation:wordUp .7s var(--ease) forwards}
+  .hero h1 .word{display:inline-block;opacity:0;transform:translateY(24px);animation:wordUp .7s var(--ease) var(--d,0s) forwards,heartbeat 1.8s ease-in-out calc(var(--d,0s) + .9s) infinite}
   @keyframes wordUp{to{opacity:1;transform:none}}
+  @keyframes heartbeat{0%,100%{transform:scale(1)}12%{transform:scale(1.14);color:#ffe4ec}24%{transform:scale(1)}36%{transform:scale(1.09);color:#fff}48%,70%{transform:scale(1)}}
   .hero p{margin:0 auto;max-width:620px;color:#e0ebff;opacity:0;animation:fadeIn 1s .6s var(--ease) forwards}
   .hero .cta{opacity:0;animation:fadeIn 1s .9s var(--ease) forwards}
   @keyframes fadeIn{to{opacity:1}}
@@ -534,7 +536,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   const titleEl = document.getElementById('hero-title');
   const titleText = CHURCH.name + '에 오신 것을 환영합니다';
   titleEl.innerHTML = [...titleText].map((ch, i) =>
-    ch === ' ' ? ' ' : `<span class="word" style="animation-delay:${0.05 * i}s">${ch}</span>`).join('');
+    ch === ' ' ? ' ' : `<span class="word" style="--d:${0.05 * i}s">${ch}</span>`).join('');
 </script>
 
 <script>
