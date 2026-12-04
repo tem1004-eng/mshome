@@ -51,9 +51,12 @@
   @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-24px) scale(1.06)}66%{transform:translate(-24px,18px) scale(.96)}}
   .hero .wrap{position:relative;z-index:1}
   .hero h1{margin:0 0 8px;font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:800;letter-spacing:-.01em;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.2)}
-  .hero h1 .word{display:inline-block;opacity:0;transform:translateY(24px);animation:wordUp .7s var(--ease) var(--d,0s) forwards,heartbeat 1.8s ease-in-out calc(var(--d,0s) + .9s) infinite}
+  .hero h1 .word{display:inline-block;opacity:0;transform:translateY(24px);animation:wordUp .9s var(--ease) var(--d,0s) forwards,heartbeat 2.6s ease-in-out calc(var(--d,0s) + 1.4s) infinite}
   @keyframes wordUp{to{opacity:1;transform:none}}
-  @keyframes heartbeat{0%,100%{transform:scale(1)}12%{transform:scale(1.14);color:#ffe4ec}24%{transform:scale(1)}36%{transform:scale(1.09);color:#fff}48%,70%{transform:scale(1)}}
+  @keyframes heartbeat{0%,100%{transform:scale(1)}10%{transform:scale(1.06)}20%{transform:scale(1)}30%{transform:scale(1.04)}42%,100%{transform:scale(1)}}
+  .hero h1 .pin-wrap{display:inline-block;position:relative}
+  .hero h1 .about-pin{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.8rem;font-weight:700;letter-spacing:0;text-shadow:none;color:#fff;text-decoration:none;padding:6px 14px;border-radius:999px;background:linear-gradient(135deg,var(--sky),var(--teal));box-shadow:0 6px 16px -6px rgba(14,165,233,.6);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .hero h1 .about-pin:hover{transform:translateX(-50%) translateY(-2px);box-shadow:0 10px 22px -8px rgba(14,165,233,.7)}
   .hero p{margin:0 auto;max-width:620px;color:#e0ebff;opacity:0;animation:fadeIn 1s .6s var(--ease) forwards}
   .hero .cta{opacity:0;animation:fadeIn 1s .9s var(--ease) forwards}
   @keyframes fadeIn{to{opacity:1}}
@@ -314,7 +317,6 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
     </a>
     <nav>
       <ul>
-        <li><a href="#about">교회소개</a></li>
         <li><a href="#worship">예배안내</a></li>
         <li><a href="#today">오늘의 예배</a></li>
         <li><a href="#music">좋은 찬양</a></li>
@@ -535,8 +537,12 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   // 제목 글자가 하나씩 올라오는 효과
   const titleEl = document.getElementById('hero-title');
   const titleText = CHURCH.name + '에 오신 것을 환영합니다';
-  titleEl.innerHTML = [...titleText].map((ch, i) =>
-    ch === ' ' ? ' ' : `<span class="word" style="--d:${0.05 * i}s">${ch}</span>`).join('');
+  const pieces = [...titleText].map((ch, i) =>
+    ch === ' ' ? ' ' : `<span class="word" style="--d:${0.05 * i}s">${ch}</span>`);
+  // 교회소개 버튼은 '구미' 두 글자 위에 얹습니다
+  pieces[0] = `<span class="pin-wrap">${pieces[0]}`;
+  pieces[1] = `${pieces[1]}<a class="about-pin" href="#about">교회소개</a></span>`;
+  titleEl.innerHTML = pieces.join('');
 </script>
 
 <script>
