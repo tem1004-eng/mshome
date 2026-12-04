@@ -168,7 +168,7 @@
   .hv-art p{margin:0;opacity:.92;font-size:.92rem;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
   .hv-ph{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.05))}
   .yt-wrap{position:absolute;inset:0;background:#000}
-  .hero-viewers .hv{transition:left .8s var(--ease),top .8s var(--ease),width .8s var(--ease),height .8s var(--ease),opacity .8s var(--ease),transform .4s var(--ease),box-shadow .4s var(--ease)}
+  .hero-viewers .hv{transition:left 1.3s var(--ease),top 1.3s var(--ease),width 1.3s var(--ease),height 1.3s var(--ease),opacity 1.3s var(--ease),transform .4s var(--ease),box-shadow .4s var(--ease)}
   #center-player{z-index:5;opacity:0;pointer-events:none}
   .yt-wrap iframe{width:100%;height:100%;border:0;display:block}
   .yt-bar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:linear-gradient(transparent,rgba(15,23,42,.88));color:#fff;font-size:.9rem}
@@ -877,7 +877,8 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
     el.style.top = g.y + 'px';
     el.style.width = g.w + 'px';
     el.style.height = g.h + 'px';
-    el.style.opacity = (p >= 0 && p <= 2) ? 1 : 0;
+    // 찬양 재생 중에는 가운데 자리의 창을 숨겨서 플레이어가 보이게 합니다
+    el.style.opacity = (p >= 0 && p <= 2 && !(p === 1 && centerLocked)) ? 1 : 0;
   }
 
   function layoutAll() {
@@ -985,9 +986,8 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
 
   // 모든 창이 왼쪽으로 한 칸씩 이동하고, 오른쪽 바깥에서 새 창이 들어옴
   function step() {
-    if (centerLocked) return schedule();
     items.forEach(it => { it.pos -= 1; place(it.el, it.pos); });
-    items.filter(it => it.pos < 0).forEach(it => setTimeout(() => it.el.remove(), 850));
+    items.filter(it => it.pos < 0).forEach(it => setTimeout(() => it.el.remove(), 1350));
     items = items.filter(it => it.pos >= 0);
 
     const el = makeEl(nextEntry());
@@ -1000,7 +1000,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
     items[items.length - 1].pos = 2;
     schedule();
   }
-  function schedule() { setTimeout(step, 4000 + Math.random() * 1000); }
+  function schedule() { setTimeout(step, 6000 + Math.random() * 1000); }
 
   // ----- 좋은 찬양: 가운데 창 고정 + 유튜브 순차 재생 -----
   function buildPlaylist() {
