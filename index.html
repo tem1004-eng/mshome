@@ -169,7 +169,7 @@
   .hv-ph{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.05))}
   .yt-wrap{position:absolute;inset:0;background:#000}
   .hero-viewers .hv{transition:left 1.3s var(--ease),top 1.3s var(--ease),width 1.3s var(--ease),height 1.3s var(--ease),opacity 1.3s var(--ease),transform .4s var(--ease),box-shadow .4s var(--ease)}
-  #center-player{z-index:5;opacity:0;pointer-events:none}
+  #center-player{z-index:5;opacity:0;pointer-events:none;transition:opacity .6s var(--ease)}
   .yt-wrap iframe{width:100%;height:100%;border:0;display:block}
   .yt-bar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:linear-gradient(transparent,rgba(15,23,42,.88));color:#fff;font-size:.9rem}
   .yt-bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -191,6 +191,15 @@
   .pane .panel{width:auto;max-height:none;overflow:visible;background:none;border-radius:0;padding:0;box-shadow:none;animation:none}
   body.pane-view #menu{display:none}
   body.pane-view .hero-title{display:none}
+  body.pane-view .hero-viewers{display:none}
+  body.pane-view .list-row{display:none}
+  body.music-view .hero-title{display:none}
+  body.music-view #center-player{opacity:1;pointer-events:auto}
+  .list-row{display:none;justify-content:center;margin-top:14px;position:relative;z-index:2}
+  body.music-view .list-row{display:flex}
+  .yt-box{position:relative;aspect-ratio:10/6;border-radius:18px;overflow:hidden;background:#000;margin-bottom:18px;box-shadow:0 18px 30px -20px rgba(0,0,0,.6)}
+  .yt-box > iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .yt-box .yt-bar{position:absolute;left:0;right:0;bottom:0;z-index:3}
   body.pane-view .hero{padding-top:22px}
   #hero-pane{position:relative;z-index:1;display:none;margin-top:22px;padding:0 18px 10px}
   body.pane-view #hero-pane{display:block}
@@ -293,9 +302,10 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   </div>
   <div class="hero-viewers" id="hero-viewers">
     <div class="hv" id="center-player"><div class="yt-wrap"><div id="yt-player"></div>
-      <div class="yt-bar"><span id="yt-now"></span><button type="button" id="unlock-btn">고정 해제</button></div>
+      <div class="yt-bar"><span id="yt-now"></span><button type="button" id="yt-next">다음 곡 ▶</button></div>
     </div></div>
   </div>
+  <div class="list-row"><button type="button" class="btn" id="list-btn">목록보기 · 찬양 올리기</button></div>
   <div id="hero-pane"></div>
   <div class="scroll-hint" aria-hidden="true"></div>
 </div>
@@ -368,7 +378,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
 <div class="panel">
 <button class="back" data-home type="button">← 처음 화면으로</button>
 <h2 class="reveal">좋은 찬양</h2>
-<p class="muted reveal">유튜브 주소를 올리면 첫 화면 가운데 창에 고정되어 올라온 순서대로 이어서 흘러나옵니다.</p>
+<p class="muted reveal">올라온 찬양 목록과 새 찬양 올리기 화면입니다. 유튜브 주소를 올리면 가운데 창에서 순서대로 재생됩니다.</p>
 <div class="card reveal d1"><div id="music-list"><p class="muted">불러오는 중입니다...</p></div></div>
 <h3 class="sub reveal">찬양 올리기</h3>
 <form class="write reveal d1" id="form-music" data-board="music" data-youtube="1">
@@ -531,22 +541,39 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
 
   // ----- 메뉴를 누르면 메뉴 아래 내용이 바뀌는 방식 -----
-  function showPane(id) {
+  // 좋은 찬양: 가운데 창에서 재생 + 아래 목록보기 버튼
+  function showMusicView() {
+    document.querySelectorAll('.pane.open').forEach(x => x.classList.remove('open'));
+    document.body.classList.remove('pane-view');
+    document.body.classList.add('music-view');
+    if (window.layoutAll) window.layoutAll();
+    if (window.lockCenter) window.lockCenter();
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    return true;
+  }
+
+  // 나머지 메뉴: 파란 메인 화면 안에 내용만 나타남 (인사말과 세 창은 숨김)
+  function showPane(id, fromList) {
+    if (id === 'music' && !fromList) return showMusicView();
     const pane = document.getElementById(id);
     if (!pane || !pane.classList.contains('pane')) return false;
     document.querySelectorAll('.pane.open').forEach(x => x.classList.remove('open'));
+    document.body.classList.remove('music-view');
+    if (window.pauseCenter) window.pauseCenter();
     pane.classList.add('open');
     document.body.classList.add('pane-view');
     pane.querySelectorAll('.reveal').forEach(el => {
       if (reduceMotion) el.classList.add('in'); else io.observe(el);
     });
-    if (id === 'music' && window.lockCenter) lockCenter();
     pane.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     return true;
   }
   function showHome() {
     document.querySelectorAll('.pane.open').forEach(x => x.classList.remove('open'));
     document.body.classList.remove('pane-view');
+    document.body.classList.remove('music-view');
+    if (window.pauseCenter) window.pauseCenter();
+    if (window.layoutAll) requestAnimationFrame(() => window.layoutAll());
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   }
   function openModal(id) { return showPane(id); }
@@ -864,12 +891,10 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   function ytId(url) { const m = String(url || '').match(YT_RE); return m ? m[1] : ''; }
 
   const heroEl = document.getElementById('hero-viewers');
-  const centerEl = document.getElementById('center-player');
   const GAP = 16;
-  let items = [];        // 흘러가는 창들 { el, pos, data }
+  let items = [];        // 흘러가는 창들 { el, pos }
   let queue = [];        // 세 게시판을 번갈아 섞은 순서
   let qIdx = 0;
-  let centerLocked = false;
   let playlist = [];     // 찬양 재생 순서 (오래된 것부터)
   let plIdx = 0;
   let ytPlayer = null;
@@ -891,25 +916,28 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
     return { x, y: (H - h) / 2, w, h, H };
   }
 
-  function place(el, p) {
+  function setGeom(el, p) {
     const g = geom(p);
     el.style.left = g.x + 'px';
     el.style.top = g.y + 'px';
     el.style.width = g.w + 'px';
     el.style.height = g.h + 'px';
-    // 찬양 재생 중에는 가운데 자리의 창을 숨겨서 플레이어가 보이게 합니다
-    el.style.opacity = (p >= 0 && p <= 2 && !(p === 1 && centerLocked)) ? 1 : 0;
+  }
+
+  // 좋은 찬양 화면에서는 가운데 자리에 플레이어가 보이므로 그 자리의 창은 숨깁니다
+  function place(el, p) {
+    setGeom(el, p);
+    const hideCenter = p === 1 && document.body.classList.contains('music-view');
+    el.style.opacity = (p >= 0 && p <= 2 && !hideCenter) ? 1 : 0;
   }
 
   function layoutAll() {
-    const g1 = geom(1);
-    heroEl.style.height = g1.H + 'px';
+    if (!heroEl.clientWidth) return;
+    heroEl.style.height = geom(1).H + 'px';
+    setGeom(document.getElementById('center-player'), 1);
     items.forEach(it => place(it.el, it.pos));
-    if (centerLocked) { place(centerEl, 1); centerEl.style.opacity = 1; centerEl.style.pointerEvents = 'auto'; }
-    else { place(centerEl, 1); centerEl.style.opacity = 0; }
-    const c = items.find(it => it.pos === 1);
-    if (c && centerLocked) c.el.style.opacity = 0;
   }
+  window.layoutAll = layoutAll;
 
   function itemsOf(kind) {
     if (kind === 'photo') return photos;
@@ -1004,8 +1032,9 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
     buildQueue();
   }
 
-  // 모든 창이 왼쪽으로 한 칸씩 이동하고, 오른쪽 바깥에서 새 창이 들어옴
+  // 모든 창이 왼쪽으로 한 칸씩 이동하고, 오른쪽 바깥에서 새 창이 들어옴 (메뉴를 보는 중에는 멈춤)
   function step() {
+    if (document.body.classList.contains('pane-view')) return schedule();
     items.forEach(it => { it.pos -= 1; place(it.el, it.pos); });
     items.filter(it => it.pos < 0).forEach(it => setTimeout(() => it.el.remove(), 1350));
     items = items.filter(it => it.pos >= 0);
@@ -1015,14 +1044,13 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
     place(el, 3);
     void el.offsetWidth;
     el.style.transition = '';
-    items.push({ el, pos: 3 });
     place(el, 2);
-    items[items.length - 1].pos = 2;
+    items.push({ el, pos: 2 });
     schedule();
   }
   function schedule() { setTimeout(step, 6000 + Math.random() * 1000); }
 
-  // ----- 좋은 찬양: 가운데 창 고정 + 유튜브 순차 재생 -----
+  // ----- 좋은 찬양: 창 안에서 유튜브를 순서대로 재생 -----
   function buildPlaylist() {
     playlist = musicRows.filter(r => ytId(r.link)).slice().reverse()
       .map(r => ({ id: ytId(r.link), title: r.title, author: r.author || '' }));
@@ -1070,18 +1098,11 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   function lockCenter() {
     buildPlaylist();
     if (!playlist.length) return;
-    centerLocked = true;
     plIdx = 0;
-    layoutAll();
     ensureYT(() => { if (ytPlayer) playCurrent(); else createPlayer(); });
   }
-
-  function unlockCenter() {
-    centerLocked = false;
-    layoutAll();
-    if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
-  }
   window.lockCenter = lockCenter;
+  window.pauseCenter = () => { if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); };
   window.refreshHero = refreshHero;
 
   async function loadMusic() {
@@ -1102,9 +1123,11 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
     }
   }
 
-  document.getElementById('unlock-btn').addEventListener('click', unlockCenter);
-  document.querySelectorAll('.pane').forEach(p => document.getElementById('hero-pane').appendChild(p));
+  document.getElementById('yt-next').addEventListener('click', playNext);
+  document.getElementById('list-btn').addEventListener('click', () => showPane('music', true));
   window.addEventListener('resize', layoutAll);
+  // 내용 창을 한 번만 옮겨 두면 메뉴 내용이 파란 메인 화면 안에 자리 잡습니다
+  document.querySelectorAll('.pane').forEach(p => document.getElementById('hero-pane').appendChild(p));
   bindForm(document.getElementById('form-music'), 'music');
   loadMusic();
   initHero();
