@@ -6,51 +6,138 @@
 <title>구미문성교회 홈페이지</title>
 <meta name="description" content="구미문성교회 홈페이지입니다. 예배 안내, 교회 소식, 오시는 길을 확인하실 수 있습니다.">
 <style>
-  :root{--accent:#7a5c2e;--accent2:#b08a4f;--bg:#faf7f1;--card:#fff;--ink:#2b2418;--muted:#6b6357;--line:#e6dccb}
+  :root{
+    --accent:#1e3a5f;--bg:#f6f8fb;--card:#ffffff;--ink:#1c2433;--muted:#5b6578;--line:#e2e8f0;
+    --indigo:#4f46e5;--teal:#0d9488;--rose:#e11d48;--amber:#d97706;--violet:#7c3aed;--sky:#0284c7;--green:#16a34a;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:17px}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{margin:0;font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:17px;overflow-x:hidden}
   a{color:inherit}
   .wrap{max-width:980px;margin:0 auto;padding:0 18px}
-  header.site{position:sticky;top:0;z-index:50;background:#fffdf7;border-bottom:1px solid var(--line)}
+
+  /* ---------- 스크롤 진행 막대 ---------- */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,var(--indigo),var(--teal),var(--amber),var(--rose));transition:width .1s linear}
+
+  /* ---------- 머리글 ---------- */
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+  header.site.scrolled{box-shadow:0 10px 30px -18px rgba(28,36,51,.35)}
   header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-  .brand{font-weight:800;font-size:1.15rem;color:var(--accent);text-decoration:none}
+  .brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:1.1rem;color:#fff;text-decoration:none;padding:9px 16px 9px 12px;border-radius:14px;background:linear-gradient(135deg,var(--indigo),var(--violet));box-shadow:0 6px 16px -6px rgba(79,70,229,.55);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .brand:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 12px 24px -8px rgba(79,70,229,.6)}
+  .brand svg{width:18px;height:18px;flex:none}
   nav ul{list-style:none;display:flex;gap:6px;margin:0;padding:0;flex-wrap:wrap}
-  nav a{display:inline-block;padding:7px 12px;border-radius:999px;text-decoration:none;font-size:.92rem;color:var(--ink)}
-  nav a:hover{background:#f1e8d6}
-  .hero{padding:64px 0 48px;text-align:center;background:linear-gradient(135deg,#efe3c8,#faf7f1)}
-  .hero h1{margin:0 0 12px;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--accent)}
-  .hero p{margin:0 auto;max-width:620px;color:var(--muted)}
-  .btn{display:inline-block;margin:18px 6px 0;padding:11px 20px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-family:inherit;font-size:1rem}
-  .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
-  section{padding:48px 0;border-bottom:1px solid var(--line)}
+  nav a{position:relative;display:inline-block;padding:8px 15px;border-radius:12px;text-decoration:none;font-size:.92rem;font-weight:600;color:#fff;background:var(--c,var(--accent));box-shadow:0 4px 12px -6px var(--c,var(--accent));transition:transform .25s var(--ease),box-shadow .25s var(--ease),filter .25s}
+  nav a:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 10px 20px -8px var(--c,var(--accent))}
+  nav a.active{outline:2px solid var(--c);outline-offset:3px}
+  nav li:nth-child(1) a{--c:var(--indigo)}
+  nav li:nth-child(2) a{--c:var(--teal)}
+  nav li:nth-child(3) a{--c:var(--amber)}
+  nav li:nth-child(4) a{--c:var(--rose)}
+  nav li:nth-child(5) a{--c:var(--violet)}
+  nav li:nth-child(6) a{--c:var(--sky)}
+
+  /* ---------- 히어로 (움직이는 배경) ---------- */
+  .hero{position:relative;overflow:hidden;padding:84px 0 76px;text-align:center;color:#fff;background:linear-gradient(120deg,#312e81,#4f46e5,#0284c7,#0d9488);background-size:300% 300%;animation:gradientShift 14s ease infinite}
+  @keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.45;pointer-events:none;animation:float 12s ease-in-out infinite}
+  .blob.b1{width:260px;height:260px;background:#f59e0b;top:-70px;left:-60px}
+  .blob.b2{width:320px;height:320px;background:#e11d48;bottom:-120px;right:-80px;animation-delay:-4s}
+  .blob.b3{width:200px;height:200px;background:#22d3ee;top:30%;left:60%;animation-delay:-8s}
+  @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-24px) scale(1.06)}66%{transform:translate(-24px,18px) scale(.96)}}
+  .hero .wrap{position:relative;z-index:1}
+  .hero h1{margin:0 0 14px;font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:800;letter-spacing:-.01em;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.2)}
+  .hero h1 .word{display:inline-block;opacity:0;transform:translateY(24px);animation:wordUp .7s var(--ease) forwards}
+  @keyframes wordUp{to{opacity:1;transform:none}}
+  .hero p{margin:0 auto;max-width:620px;color:#e0ebff;opacity:0;animation:fadeIn 1s .6s var(--ease) forwards}
+  .hero .cta{opacity:0;animation:fadeIn 1s .9s var(--ease) forwards}
+  @keyframes fadeIn{to{opacity:1}}
+  .hero .scroll-hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:26px;height:40px;border:2px solid rgba(255,255,255,.7);border-radius:14px;z-index:1}
+  .hero .scroll-hint::after{content:'';position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:#fff;animation:dot 1.8s ease-in-out infinite}
+  @keyframes dot{0%{opacity:0;transform:translateY(0)}50%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+  /* ---------- 버튼 ---------- */
+  .btn{display:inline-block;margin:18px 6px 0;padding:12px 24px;border-radius:14px;background:linear-gradient(135deg,var(--indigo),var(--sky));color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-family:inherit;font-size:1rem;box-shadow:0 10px 20px -10px rgba(79,70,229,.7);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 16px 28px -12px rgba(79,70,229,.8)}
+  .btn:active{transform:translateY(0) scale(.98)}
+  .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent);box-shadow:none}
+  .hero .btn{background:#fff;color:var(--indigo);box-shadow:0 10px 22px -12px rgba(0,0,0,.45)}
+  .hero .btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(4px)}
+
+  /* ---------- 섹션 & 공통 ---------- */
+  section{padding:60px 0;border-bottom:1px solid var(--line)}
   section:last-of-type{border-bottom:0}
-  h2{margin:0 0 18px;font-size:1.5rem;color:var(--accent)}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+  h2{margin:0 0 20px;font-size:1.5rem;color:var(--accent);display:inline-flex;align-items:center;gap:10px}
+  h2::before{content:'';width:6px;height:22px;border-radius:4px;background:linear-gradient(var(--teal),var(--green));transform-origin:top;animation:bar .6s var(--ease) both}
+  #about h2::before{background:linear-gradient(var(--indigo),var(--violet))}
+  #worship h2::before{background:linear-gradient(var(--amber),var(--rose))}
+  #today h2::before{background:linear-gradient(var(--sky),var(--teal))}
+  #board h2::before{background:linear-gradient(var(--violet),var(--rose))}
+  #visit h2::before{background:linear-gradient(var(--green),var(--sky))}
+  #contact h2::before{background:linear-gradient(var(--rose),var(--amber))}
+  @keyframes bar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+  .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 1px 2px rgba(16,24,40,.04);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -22px rgba(30,58,95,.45);border-color:#c7d2fe}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.04)}
   th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
-  th{background:#f4ecdb;color:var(--accent)}
+  th{background:linear-gradient(90deg,#eef2ff,#ecfeff);color:var(--accent)}
+  tbody tr{transition:background .25s}
+  tbody tr:hover{background:#f5f7ff}
   .muted{color:var(--muted);font-size:.92rem}
-  .map{width:100%;height:340px;border:0;border-radius:14px;margin-top:14px}
+  .map{width:100%;height:340px;border:0;border-radius:16px;margin-top:14px;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+
+  /* ---------- 등장 애니메이션 (스크롤) ---------- */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.1s}
+  .reveal.d2{transition-delay:.2s}
+  .reveal.d3{transition-delay:.3s}
+  .reveal.d4{transition-delay:.4s}
+
+  /* ---------- 게시판 ---------- */
   .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-  .tabs button{padding:7px 14px;border-radius:999px;border:1px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer;font-family:inherit}
-  .tabs button.on{background:var(--accent);color:#fff}
-  .post{border-top:1px solid var(--line);padding:14px 0}
+  .tabs button{padding:8px 16px;border-radius:12px;border:1px solid #c7d2fe;background:#fff;color:var(--accent);cursor:pointer;font-family:inherit;transition:transform .2s var(--ease),all .2s}
+  .tabs button:hover{transform:translateY(-2px);border-color:var(--indigo)}
+  .tabs button.on{background:linear-gradient(135deg,var(--indigo),var(--violet));border-color:transparent;color:#fff;box-shadow:0 8px 16px -8px rgba(79,70,229,.7)}
+  .post{border-top:1px solid var(--line);padding:14px 0;opacity:0;transform:translateX(-12px);animation:postIn .5s var(--ease) forwards}
   .post:first-child{border-top:0}
+  @keyframes postIn{to{opacity:1;transform:none}}
   .post h3{margin:0 0 4px;font-size:1.05rem}
   .post .body{white-space:pre-wrap;margin:6px 0 0}
   .post a.file{color:var(--accent);font-weight:700}
   form.write{display:grid;gap:10px;margin-top:18px}
-  form.write input,form.write select,form.write textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
+  form.write input,form.write select,form.write textarea{font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;width:100%;transition:border-color .2s,box-shadow .2s}
+  form.write input:focus,form.write select:focus,form.write textarea:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 4px rgba(79,70,229,.15)}
   form.write textarea{min-height:110px;resize:vertical}
   form.write .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   #board-msg{margin-top:8px;font-weight:700}
-  footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;text-align:center;background:#fffdf7}
-  @media (max-width:640px){body{font-size:16px}section{padding:36px 0}form.write .row{grid-template-columns:1fr}}
+  footer{padding:30px 0 42px;color:var(--muted);font-size:.9rem;text-align:center;background:#fff;border-top:1px solid var(--line)}
+
+  /* ---------- 맨 위로 버튼 ---------- */
+  #to-top{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:14px;border:0;cursor:pointer;background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;box-shadow:0 12px 24px -10px rgba(79,70,229,.8);opacity:0;transform:translateY(20px) scale(.9);pointer-events:none;transition:opacity .35s var(--ease),transform .35s var(--ease);z-index:60}
+  #to-top.show{opacity:1;transform:none;pointer-events:auto}
+  #to-top:hover{transform:translateY(-3px)}
+  #to-top svg{width:22px;height:22px}
+
+  @media (max-width:640px){
+    body{font-size:16px}
+    section{padding:44px 0}
+    .hero{padding:60px 0 56px}
+    form.write .row{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal,.hero p,.hero .cta,.hero h1 .word,.post{opacity:1!important;transform:none!important}
+    html{scroll-behavior:auto}
+  }
 </style>
 </head>
 <body>
+<div id="top"></div>
+<div id="progress"></div>
 
 <!--
   ===== 교회 정보 설정 (이 부분만 바꾸면 됩니다) =====
@@ -92,9 +179,12 @@ const BOARDS = [
 ];
 </script>
 
-<header class="site">
+<header class="site" id="header">
   <div class="wrap">
-    <a class="brand" href="#top" id="top"><script>document.write(CHURCH.name)</script></a>
+    <a class="brand" href="#top" title="처음 화면으로">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
+      <span><script>document.write(CHURCH.name)</script></span>
+    </a>
     <nav>
       <ul>
         <li><a href="#about">교회소개</a></li>
@@ -109,18 +199,24 @@ const BOARDS = [
 </header>
 
 <div class="hero">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
   <div class="wrap">
-    <h1><script>document.write(CHURCH.name + '에 오신 것을 환영합니다')</script></h1>
+    <h1 id="hero-title"></h1>
     <p><script>document.write(CHURCH.vision)</script></p>
-    <a class="btn" href="#worship">예배 안내 보기</a>
-    <a class="btn ghost" href="#visit">오시는 길</a>
+    <div class="cta">
+      <a class="btn" href="#worship">예배 안내 보기</a>
+      <a class="btn ghost" href="#visit">오시는 길</a>
+    </div>
   </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
 </div>
 
 <section id="about">
   <div class="wrap">
-    <h2>교회 소개</h2>
-    <div class="card">
+    <h2 class="reveal">교회 소개</h2>
+    <div class="card reveal d1">
       <p><script>document.write(CHURCH.intro)</script></p>
       <p class="muted"><script>document.write(CHURCH.pastor)</script></p>
     </div>
@@ -129,24 +225,26 @@ const BOARDS = [
 
 <section id="worship">
   <div class="wrap">
-    <h2>예배 안내</h2>
-    <table>
-      <thead><tr><th>예배</th><th>시간</th><th>장소</th></tr></thead>
-      <tbody id="svc-body"></tbody>
-    </table>
+    <h2 class="reveal">예배 안내</h2>
+    <div class="reveal d1">
+      <table>
+        <thead><tr><th>예배</th><th>시간</th><th>장소</th></tr></thead>
+        <tbody id="svc-body"></tbody>
+      </table>
+    </div>
   </div>
 </section>
 
 <section id="today">
   <div class="wrap">
-    <h2>오늘의 예배</h2>
+    <h2 class="reveal">오늘의 예배</h2>
     <div class="grid">
-      <div class="card">
+      <div class="card reveal d1">
         <h3 style="margin-top:0">실시간 예배</h3>
         <p class="muted">예배 시간에 실시간으로 함께 드릴 수 있습니다.</p>
         <p><a class="btn" id="live-link" href="#" target="_blank" rel="noopener">실시간 예배 보기</a></p>
       </div>
-      <div class="card">
+      <div class="card reveal d2">
         <h3 style="margin-top:0">주보</h3>
         <p class="muted">이번 주 주보를 확인하실 수 있습니다.</p>
         <p><a class="btn ghost" id="bulletin-link" href="#" target="_blank" rel="noopener">주보 보기</a></p>
@@ -157,14 +255,14 @@ const BOARDS = [
 
 <section id="board">
   <div class="wrap">
-    <h2>게시판</h2>
-    <div class="tabs" id="board-tabs"></div>
-    <div class="card">
+    <h2 class="reveal">게시판</h2>
+    <div class="tabs reveal" id="board-tabs"></div>
+    <div class="card reveal d1">
       <div id="board-list"><p class="muted">불러오는 중입니다...</p></div>
     </div>
 
-    <h3 style="margin-top:28px;color:var(--accent)">글 쓰기</h3>
-    <form class="write" id="write-form">
+    <h3 class="reveal" style="margin-top:30px;color:var(--accent)">글 쓰기</h3>
+    <form class="write reveal d1" id="write-form">
       <select id="f-board"></select>
       <input id="f-title" maxlength="120" placeholder="제목" required>
       <div class="row">
@@ -181,19 +279,19 @@ const BOARDS = [
 
 <section id="visit">
   <div class="wrap">
-    <h2>오시는 길</h2>
-    <div class="card">
+    <h2 class="reveal">오시는 길</h2>
+    <div class="card reveal d1">
       <p><strong>주소</strong> <span id="addr"></span></p>
       <p><strong>전화</strong> <span id="tel"></span></p>
     </div>
-    <iframe class="map" id="map" title="교회 위치" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <iframe class="map reveal d2" id="map" title="교회 위치" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
 </section>
 
 <section id="contact">
   <div class="wrap">
-    <h2>문의 · 헌금</h2>
-    <div class="card">
+    <h2 class="reveal">문의 · 헌금</h2>
+    <div class="card reveal d1">
       <p>궁금하신 점은 교회로 전화 주세요.</p>
       <p class="muted">헌금 계좌: <span id="bank"></span></p>
     </div>
@@ -206,16 +304,18 @@ const BOARDS = [
   </div>
 </footer>
 
+<button id="to-top" aria-label="맨 위로" title="맨 위로">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
 <script>
-  // 예배 표 채우기
+  // 예배 표, 링크, 주소, 지도, 계좌
   document.getElementById('svc-body').innerHTML = CHURCH.services.map(s =>
     `<tr><td>${s.name}</td><td>${s.time}</td><td>${s.place}</td></tr>`).join('');
-  // 실시간 예배 / 주보 링크 (주소가 없으면 버튼을 숨깁니다)
   const live = document.getElementById('live-link');
   if (CHURCH.youtubeLive) live.href = CHURCH.youtubeLive; else live.style.display = 'none';
   const bul = document.getElementById('bulletin-link');
   if (CHURCH.bulletin) bul.href = CHURCH.bulletin; else bul.style.display = 'none';
-  // 주소, 전화, 계좌, 지도
   document.getElementById('addr').textContent = CHURCH.address;
   document.getElementById('tel').textContent = CHURCH.phone;
   document.getElementById('bank').textContent = CHURCH.bank;
@@ -223,6 +323,50 @@ const BOARDS = [
     'https://www.google.com/maps?q=' + encodeURIComponent(CHURCH.mapQuery) + '&output=embed';
   document.getElementById('foot').textContent =
     CHURCH.name + ' · ' + CHURCH.address + ' · ' + CHURCH.phone + ' · © ' + CHURCH.name;
+
+  // 제목 글자가 하나씩 올라오는 효과
+  const titleEl = document.getElementById('hero-title');
+  const titleText = CHURCH.name + '에 오신 것을 환영합니다';
+  titleEl.innerHTML = [...titleText].map((ch, i) =>
+    ch === ' ' ? ' ' : `<span class="word" style="animation-delay:${0.05 * i}s">${ch}</span>`).join('');
+</script>
+
+<script>
+  // ===== 움직임: 스크롤 등장, 진행 막대, 머리글, 현재 메뉴, 맨 위로 =====
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => {
+    if (reduceMotion) el.classList.add('in'); else io.observe(el);
+  });
+
+  const progress = document.getElementById('progress');
+  const header = document.getElementById('header');
+  const toTop = document.getElementById('to-top');
+  const navLinks = [...document.querySelectorAll('nav a')];
+
+  function onScroll() {
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+    header.classList.toggle('scrolled', y > 10);
+    toTop.classList.toggle('show', y > 400);
+
+    let current = '';
+    document.querySelectorAll('section[id]').forEach(sec => {
+      if (y + 140 >= sec.offsetTop) current = sec.id;
+    });
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
 </script>
 
 <script>
@@ -253,7 +397,7 @@ const BOARDS = [
     loadPosts();
   }
 
-  // 글 목록 (조회는 GET, 화면에 넣을 때는 textContent만 사용)
+  // 글 목록 (화면에 넣을 때는 textContent만 사용)
   async function loadPosts() {
     listEl.innerHTML = '<p class="muted">불러오는 중입니다...</p>';
     try {
@@ -265,9 +409,10 @@ const BOARDS = [
         return;
       }
       listEl.innerHTML = '';
-      rows.forEach(r => {
+      rows.forEach((r, i) => {
         const post = document.createElement('div');
         post.className = 'post';
+        post.style.animationDelay = (i * 0.06) + 's';
         const h3 = document.createElement('h3');
         h3.textContent = r.title;
         post.appendChild(h3);
@@ -286,10 +431,10 @@ const BOARDS = [
         if (r.link) {
           const a = document.createElement('a');
           a.href = r.link; a.target = '_blank'; a.rel = 'noopener';
-          a.textContent = '링크 열기';
           a.className = 'file';
           a.style.display = 'inline-block';
           a.style.marginTop = '6px';
+          a.textContent = '링크 열기';
           post.appendChild(a);
         }
         if (r.fileUrl) {
@@ -332,12 +477,12 @@ const BOARDS = [
       });
       const out = await res.json();
       if (!out.ok) throw new Error(out.error || '등록 실패');
-      msgEl.style.color = 'var(--accent)';
+      msgEl.style.color = 'var(--green)';
       msgEl.textContent = '등록되었습니다.';
       e.target.reset();
       selectBoard(payload.board);
     } catch (err) {
-      msgEl.style.color = '#a33';
+      msgEl.style.color = '#c0392b';
       msgEl.textContent = '등록하지 못했습니다: ' + err.message;
     }
   });
