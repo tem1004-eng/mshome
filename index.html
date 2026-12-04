@@ -159,9 +159,10 @@ const CHURCH = {
   youtubeLive: '',
   // 주보 파일 주소 (구글 드라이브 공유 링크 등). 없으면 '' 으로 두세요.
   bulletin: '',
-  address: '○○시 ○○로 00',
+  address: '구미시 고아읍 무성9길 42-38',
   phone: '000-000-0000',
-  mapQuery: '○○시 ○○로 00',   // 지도 검색어 (주소)
+  mapQuery: '구미시 고아읍 무성9길 42-38',   // 지도 검색어 (주소)
+  mapLink: 'https://maps.app.goo.gl/xFDtQRJMFxn5iNrF7',   // 지도 앱에서 크게 보기 링크
   bank: '○○은행 000-000000-00000 (예금주 구미문성교회)'
 };
 
@@ -283,6 +284,7 @@ const BOARDS = [
     <div class="card reveal d1">
       <p><strong>주소</strong> <span id="addr"></span></p>
       <p><strong>전화</strong> <span id="tel"></span></p>
+      <p><a class="btn ghost" id="map-link" href="#" target="_blank" rel="noopener">지도 앱에서 보기</a></p>
     </div>
     <iframe class="map reveal d2" id="map" title="교회 위치" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
@@ -318,6 +320,7 @@ const BOARDS = [
   if (CHURCH.bulletin) bul.href = CHURCH.bulletin; else bul.style.display = 'none';
   document.getElementById('addr').textContent = CHURCH.address;
   document.getElementById('tel').textContent = CHURCH.phone;
+  document.getElementById('map-link').href = CHURCH.mapLink;
   document.getElementById('bank').textContent = CHURCH.bank;
   document.getElementById('map').src =
     'https://www.google.com/maps?q=' + encodeURIComponent(CHURCH.mapQuery) + '&output=embed';
