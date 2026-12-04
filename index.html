@@ -58,6 +58,27 @@
   .hero h1 .sp{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff8d6 0%,#ffd84a 45%,#c9961a 100%);box-shadow:0 0 6px rgba(255,216,74,.9);animation:spark 1.1s ease-out forwards}
   .hero h1 .sp:nth-child(3n){width:4px;height:4px;margin:-2px 0 0 -2px}
   @keyframes spark{0%{opacity:1;transform:translate(0,0) scale(1)}70%{opacity:.8}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+  [hidden]{display:none!important}
+  .auth-box{display:flex;align-items:center;gap:6px;flex:none;flex-wrap:wrap}
+  .auth-btn{padding:7px 12px;border-radius:12px;border:0;background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;font-family:inherit;font-weight:700;font-size:.85rem;cursor:pointer;white-space:nowrap}
+  .auth-btn.ghost{background:#fff;color:var(--accent);border:1px solid #c7d2fe}
+  .auth-who{font-size:.8rem;color:var(--muted);white-space:nowrap}
+  .gate{text-align:center;padding:16px;margin:0 0 12px;border-radius:16px;background:#fff;border:1px dashed #c7d2fe}
+  .gate p{margin:0 0 10px}
+  .tools{display:flex;gap:6px;margin-top:12px}
+  .tool-btn{padding:6px 12px;border-radius:10px;border:1px solid #c7d2fe;background:#fff;color:var(--accent);font-family:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+  .tool-btn.danger{color:#b91c1c;border-color:#fecaca}
+  .modal{position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+  .modal .box{width:100%;max-width:400px;max-height:86vh;overflow:auto;background:#fff;border-radius:18px;padding:22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);color:var(--ink)}
+  .modal .box h3{margin:0 0 12px}
+  .modal form{display:grid;gap:10px;margin-top:12px}
+  .modal input{padding:11px 12px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:1rem}
+  .login-tabs{display:flex;gap:6px}
+  .login-tabs button{flex:1;padding:9px;border-radius:12px;border:1px solid #c7d2fe;background:#fff;color:var(--accent);font-family:inherit;font-weight:700;cursor:pointer}
+  .login-tabs button.on{background:var(--accent);color:#fff}
+  .visitors-table{width:100%;border-collapse:collapse;font-size:.9rem}
+  .visitors-table th,.visitors-table td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+  @media (max-width:640px){.auth-who{display:none}}
   .hero p{margin:0 auto;max-width:620px;color:#e0ebff;opacity:0;animation:fadeIn 1s .6s var(--ease) forwards}
   .hero .cta{opacity:0;animation:fadeIn 1s .9s var(--ease) forwards}
   @keyframes fadeIn{to{opacity:1}}
@@ -327,6 +348,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
         <li><a href="#visit">오시는 길</a></li>
       </ul>
     </nav>
+    <div class="auth-box" id="auth-box"></div>
   </div>
 </header>
 
@@ -423,7 +445,6 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   <input class="f-title" maxlength="120" placeholder="곡명" required>
   <div class="row">
     <input class="f-author" maxlength="40" placeholder="가수 / 팀 (선택)">
-    <input class="f-password" type="password" minlength="4" maxlength="30" placeholder="수정·삭제용 비밀번호 (4자 이상)" required>
   </div>
   <input class="f-link" maxlength="500" placeholder="유튜브 주소 (예: https://youtu.be/...)" required>
   <textarea class="f-body" maxlength="5000" placeholder="한 줄 메모 (선택)"></textarea>
@@ -456,7 +477,6 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
       <input class="f-title" maxlength="120" placeholder="사진 제목" required>
       <div class="row">
         <input class="f-author" maxlength="40" placeholder="이름">
-        <input class="f-password" type="password" minlength="4" maxlength="30" placeholder="수정·삭제용 비밀번호 (4자 이상)" required>
       </div>
       <input class="f-file" type="file" accept="image/*" multiple required>
       <textarea class="f-body" maxlength="5000" placeholder="설명 (선택)"></textarea>
@@ -481,7 +501,6 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
       <input class="f-title" maxlength="120" placeholder="제목" required>
       <div class="row">
         <input class="f-author" maxlength="40" placeholder="이름">
-        <input class="f-password" type="password" minlength="4" maxlength="30" placeholder="수정·삭제용 비밀번호 (4자 이상)" required>
       </div>
       <input class="f-link" maxlength="500" placeholder="출처 링크 (선택)">
       <input class="f-file" type="file" accept="*/*" multiple>
@@ -716,6 +735,11 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
     const msg = form.querySelector('.msg');
     form.addEventListener('submit', async e => {
       e.preventDefault();
+      if (!canWriteBoard(boardOf())) {
+        msg.style.color = '#c0392b';
+        msg.textContent = '로그인한 성도님과 관리자만 글을 올릴 수 있습니다.';
+        return;
+      }
       const fileInput = form.querySelector('.f-file');
       const files = fileInput ? [...fileInput.files] : [];
       if (form.dataset.youtube && !ytId(form.querySelector('.f-link').value.trim())) {
@@ -736,7 +760,6 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
           board,
           title: form.querySelector('.f-title').value.trim(),
           author: form.querySelector('.f-author') ? form.querySelector('.f-author').value.trim() : '',
-          password: form.querySelector('.f-password').value,
           link: form.querySelector('.f-link') ? form.querySelector('.f-link').value.trim() : '',
           body: form.querySelector('.f-body') ? form.querySelector('.f-body').value : ''
         };
@@ -747,12 +770,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
             fileName: f.name
           })));
         }
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        const out = await res.json();
+        const out = await api(Object.assign({ action: 'create' }, payload));
         if (!out.ok) throw new Error(out.error || '등록 실패');
         msg.style.color = 'var(--green)';
         msg.textContent = '등록되었습니다.';
@@ -835,6 +853,31 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
       f.textContent = '첨부: ' + (a.fileName || '파일 받기');
       post.appendChild(f);
     });
+    if (canEditPost(r)) {
+      const tools = document.createElement('div');
+      tools.className = 'tools';
+      const eb = mk('button', 'tool-btn', '수정');
+      eb.type = 'button';
+      eb.addEventListener('click', async () => {
+        const title = prompt('제목을 고쳐 주세요', r.title);
+        if (title === null) return;
+        const body = prompt('내용을 고쳐 주세요', r.body || '');
+        if (body === null) return;
+        const out = await api({ action: 'update', board: r.board, id: r.id, title: title, body: body });
+        if (!out.ok) return alert(out.error);
+        reloadBoard(r.board);
+      });
+      const db = mk('button', 'tool-btn danger', '삭제');
+      db.type = 'button';
+      db.addEventListener('click', async () => {
+        if (!confirm('이 게시물을 삭제할까요? 첨부 파일도 함께 지워집니다.')) return;
+        const out = await api({ action: 'delete', board: r.board, id: r.id });
+        if (!out.ok) return alert(out.error);
+        reloadBoard(r.board);
+      });
+      tools.append(eb, db);
+      post.appendChild(tools);
+    }
     return post;
   }
 
@@ -1291,6 +1334,219 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   initHero();
   heroSchedule();
   if (location.hash) openModal(location.hash.slice(1));
+</script>
+<div class="modal" id="login-modal" hidden>
+  <div class="box">
+    <h3>로그인</h3>
+    <div class="login-tabs">
+      <button type="button" class="on" data-tab="member">성도</button>
+      <button type="button" data-tab="admin">관리자</button>
+    </div>
+    <form id="login-member">
+      <input id="lm-name" maxlength="20" placeholder="이름" required>
+      <input id="lm-pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="숫자 4자리" required>
+      <button class="btn" type="submit">들어가기</button>
+      <div class="msg"></div>
+    </form>
+    <form id="login-admin" hidden>
+      <input id="la-pw" type="password" maxlength="60" placeholder="관리자 비밀번호" required>
+      <button class="btn" type="submit">들어가기</button>
+      <div class="msg"></div>
+    </form>
+    <p class="muted" style="font-size:.85rem;margin:12px 0 0">처음 들어오시는 성도님은 이름과 숫자 4자리를 적으시면 그 번호로 등록됩니다.</p>
+    <button class="back" type="button" data-close-modal style="margin:12px 0 0">닫기</button>
+  </div>
+</div>
+
+<div class="modal" id="visitors-modal" hidden>
+  <div class="box">
+    <h3>방문자 정보</h3>
+    <div id="visitors-list"></div>
+    <button class="back" type="button" data-close-modal style="margin:14px 0 0">닫기</button>
+  </div>
+</div>
+<script>
+  // ===== 로그인 · 권한 · 방문 기록 · 방문자 정보 =====
+  const SESSION_KEY = 'mshome_session';
+  const ROLE_NAME = { super: '전체관리자', church: '교회관리자', member: '성도', guest: '손님' };
+  let session = null;
+  try { session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (e) { session = null; }
+
+  function isAdmin() { return !!session && (session.role === 'super' || session.role === 'church'); }
+  function canWriteBoard(board) {
+    if (!session) return false;
+    if (isAdmin()) return true;
+    return session.role === 'member' && ['music', 'photo', 'articles'].includes(board);
+  }
+  function canEditPost(r) {
+    if (!session) return false;
+    if (isAdmin()) return true;
+    return session.role === 'member' && r.author === session.name;
+  }
+
+  // 서버로 보냅니다 (로그인 토큰을 함께 보냅니다)
+  async function api(payload) {
+    const body = Object.assign({ token: session ? session.token : '' }, payload);
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body)
+    });
+    return res.json();
+  }
+
+  function mk(tag, cls, text) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  }
+
+  function reloadBoard(board) {
+    if (board === 'photo' && window.loadPhotos) loadPhotos();
+    else if (board === 'articles' && window.loadArticles) loadArticles();
+    else if (board === 'music' && window.loadMusic) loadMusic();
+  }
+  function reloadAll() {
+    if (window.loadPhotos) loadPhotos();
+    if (window.loadArticles) loadArticles();
+    if (window.loadMusic) loadMusic();
+  }
+
+  const loginModal = document.getElementById('login-modal');
+  const visitorsModal = document.getElementById('visitors-modal');
+  const showModal = m => { m.hidden = false; };
+  const hideModal = m => { m.hidden = true; };
+  document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => hideModal(b.closest('.modal'))));
+  document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) hideModal(m); }));
+
+  document.querySelectorAll('#login-modal [data-tab]').forEach(b => b.addEventListener('click', () => {
+    const t = b.dataset.tab;
+    document.querySelectorAll('#login-modal [data-tab]').forEach(x => x.classList.toggle('on', x === b));
+    document.getElementById('login-member').hidden = t !== 'member';
+    document.getElementById('login-admin').hidden = t !== 'admin';
+  }));
+
+  function setSession(out) {
+    session = { token: out.token, role: out.role, name: out.name };
+    localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    hideModal(loginModal);
+    refreshAuth();
+    reloadAll();
+  }
+
+  async function submitLogin(form, payload) {
+    const msg = form.querySelector('.msg');
+    msg.style.color = 'var(--muted)';
+    msg.textContent = '확인 중입니다...';
+    try {
+      const out = await api(Object.assign({ action: 'login' }, payload));
+      if (!out.ok) throw new Error(out.error);
+      form.reset();
+      msg.textContent = '';
+      setSession(out);
+    } catch (err) {
+      msg.style.color = '#c0392b';
+      msg.textContent = err.message || '로그인하지 못했습니다';
+    }
+  }
+  document.getElementById('login-member').addEventListener('submit', e => {
+    e.preventDefault();
+    submitLogin(e.target, {
+      name: document.getElementById('lm-name').value.trim(),
+      pin: document.getElementById('lm-pin').value.trim()
+    });
+  });
+  document.getElementById('login-admin').addEventListener('submit', e => {
+    e.preventDefault();
+    submitLogin(e.target, { adminPassword: document.getElementById('la-pw').value });
+  });
+
+  async function logout() {
+    try { await api({ action: 'logout' }); } catch (e) { /* 서버 연결이 안 되어도 화면에서는 로그아웃합니다 */ }
+    localStorage.removeItem(SESSION_KEY);
+    session = null;
+    refreshAuth();
+    reloadAll();
+  }
+
+  async function openVisitors() {
+    const list = document.getElementById('visitors-list');
+    list.textContent = '불러오는 중입니다...';
+    showModal(visitorsModal);
+    try {
+      const out = await api({ action: 'visitors' });
+      if (!out.ok) throw new Error(out.error);
+      list.textContent = '';
+      const table = mk('table', 'visitors-table');
+      const head = mk('tr');
+      ['방문 시각 (한국시간)', '구분', '이름'].forEach(t => head.appendChild(mk('th', '', t)));
+      table.appendChild(head);
+      out.rows.forEach(r => {
+        const tr = mk('tr');
+        const when = new Date(Number(r.time)).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' });
+        tr.appendChild(mk('td', '', when));
+        tr.appendChild(mk('td', '', ROLE_NAME[r.role] || r.role));
+        tr.appendChild(mk('td', '', r.name || ''));
+        table.appendChild(tr);
+      });
+      if (!out.rows.length) list.appendChild(mk('p', 'muted', '아직 방문 기록이 없습니다.'));
+      else list.appendChild(table);
+    } catch (err) {
+      list.textContent = err.message || '방문자 정보를 불러오지 못했습니다.';
+    }
+  }
+
+  // 머리글의 로그인 상태와, 글쓰기 화면의 열기·잠금을 맞춥니다
+  function refreshAuth() {
+    const box = document.getElementById('auth-box');
+    box.textContent = '';
+    if (!session) {
+      const b = mk('button', 'auth-btn', '로그인');
+      b.type = 'button';
+      b.addEventListener('click', () => showModal(loginModal));
+      box.appendChild(b);
+    } else {
+      box.appendChild(mk('span', 'auth-who', session.name + ' · ' + ROLE_NAME[session.role]));
+      if (isAdmin()) {
+        const v = mk('button', 'auth-btn', '방문자 정보');
+        v.type = 'button';
+        v.addEventListener('click', openVisitors);
+        box.appendChild(v);
+      }
+      const o = mk('button', 'auth-btn ghost', '로그아웃');
+      o.type = 'button';
+      o.addEventListener('click', logout);
+      box.appendChild(o);
+    }
+
+    document.querySelectorAll('form.write[data-board]').forEach(form => {
+      const board = form.dataset.board;
+      const ok = canWriteBoard(board);
+      form.hidden = !ok;
+      let gate = form.previousElementSibling;
+      if (!gate || !gate.classList.contains('gate')) {
+        gate = mk('div', 'gate');
+        form.before(gate);
+      }
+      gate.textContent = '';
+      if (ok) { gate.hidden = true; return; }
+      gate.hidden = false;
+      gate.appendChild(mk('p', 'muted', session
+        ? '이 게시판은 관리자만 글을 올릴 수 있습니다.'
+        : '글을 올리려면 로그인해 주세요. (이름과 숫자 4자리)'));
+      if (!session) {
+        const b = mk('button', 'btn', '로그인');
+        b.type = 'button';
+        b.addEventListener('click', () => showModal(loginModal));
+        gate.appendChild(b);
+      }
+    });
+  }
+
+  refreshAuth();
+  // 방문 기록 남기기 (이 화면을 연 사람이 누구인지 기록합니다)
+  api({ action: 'visit' }).catch(() => {});
 </script>
 </body>
 </html>
