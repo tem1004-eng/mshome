@@ -1,5 +1,5 @@
 /**
- * 문성교회 게시판 백엔드 (Google Apps Script)
+ * 구미문성교회 게시판 백엔드 (Google Apps Script)
  *
  * 사용 순서
  * 1) script.google.com 에서 새 프로젝트를 만들고 이 코드를 붙여 넣습니다.
@@ -12,7 +12,7 @@
  * 글 작성 시 정한 비밀번호로 본인 글을 수정·삭제할 수 있고, ADMIN_PASSWORD로는 모든 글을 수정·삭제할 수 있습니다.
  */
 
-const CHURCH_NAME = '문성교회';
+const CHURCH_NAME = '구미문성교회';
 const SHEET_NAME = 'posts';
 const HEADERS = ['id', 'board', 'title', 'author', 'link', 'body', 'createdAt', 'fileId', 'fileName', 'fileType', 'fileUrl', 'pwHash', 'updatedAt'];
 const ALLOWED_BOARDS = ['service', 'bulletin', 'photo', 'music', 'articles', 'files'];
