@@ -23,11 +23,11 @@
   /* ---------- 머리글 ---------- */
   header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
   header.site.scrolled{box-shadow:0 10px 30px -18px rgba(28,36,51,.35)}
-  header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  header.site .wrap{display:flex;align-items:center;justify-content:flex-start;gap:14px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
   .brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:1.1rem;color:#fff;text-decoration:none;padding:9px 16px 9px 12px;border-radius:14px;background:linear-gradient(135deg,var(--indigo),var(--violet));box-shadow:0 6px 16px -6px rgba(79,70,229,.55);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
   .brand:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 12px 24px -8px rgba(79,70,229,.6)}
   .brand svg{width:18px;height:18px;flex:none}
-  nav ul{list-style:none;display:flex;gap:6px;margin:0;padding:0;flex-wrap:wrap}
+  nav ul{list-style:none;display:flex;gap:6px;margin:0;padding:0;flex-wrap:wrap;justify-content:flex-start}
   nav a{position:relative;display:inline-block;padding:8px 14px;border-radius:12px;text-decoration:none;font-size:.9rem;font-weight:600;color:#fff;background:var(--c,var(--accent));box-shadow:0 4px 12px -6px var(--c,var(--accent));transition:transform .25s var(--ease),box-shadow .25s var(--ease),filter .25s}
   nav a:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 10px 20px -8px var(--c,var(--accent))}
   nav a.active{outline:2px solid var(--c);outline-offset:3px}
@@ -190,6 +190,11 @@
   .pane.open{display:block;animation:fadeIn .5s var(--ease)}
   .pane .panel{width:auto;max-height:none;overflow:visible;background:none;border-radius:0;padding:0;box-shadow:none;animation:none}
   body.pane-view #menu{display:none}
+  body.pane-view .hero-title{display:none}
+  body.pane-view .hero{padding-top:22px}
+  #hero-pane{position:relative;z-index:1;display:none;margin-top:22px;padding:0 18px 10px}
+  body.pane-view #hero-pane{display:block}
+  #hero-pane .pane{padding:30px 28px 28px;background:var(--bg);border-radius:22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45);text-align:left;color:var(--ink)}
   .back{display:inline-block;margin:0 0 20px;padding:9px 16px;border-radius:12px;border:1px solid #c7d2fe;background:#fff;color:var(--accent);font-family:inherit;font-weight:700;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s}
   .back:hover{transform:translateY(-2px);box-shadow:0 10px 18px -12px rgba(79,70,229,.6)}
   @media (max-width:640px){
@@ -282,7 +287,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   <div class="blob b1"></div>
   <div class="blob b2"></div>
   <div class="blob b3"></div>
-  <div class="wrap">
+  <div class="wrap hero-title">
     <h1 id="hero-title"></h1>
     <p><script>document.write(CHURCH.vision)</script></p>
   </div>
@@ -291,6 +296,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
       <div class="yt-bar"><span id="yt-now"></span><button type="button" id="unlock-btn">고정 해제</button></div>
     </div></div>
   </div>
+  <div id="hero-pane"></div>
   <div class="scroll-hint" aria-hidden="true"></div>
 </div>
 
@@ -310,7 +316,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
 
 <div class="pane" id="about">
 <div class="panel">
-<button class="back" data-home type="button">← 메뉴로 돌아가기</button>
+<button class="back" data-home type="button">← 처음 화면으로</button>
   <div class="wrap">
     <h2 class="reveal">교회 소개</h2>
     <div class="card reveal d1">
@@ -323,7 +329,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
 
 <div class="pane" id="worship">
 <div class="panel">
-<button class="back" data-home type="button">← 메뉴로 돌아가기</button>
+<button class="back" data-home type="button">← 처음 화면으로</button>
   <div class="wrap">
     <h2 class="reveal">예배 안내</h2>
     <div class="reveal d1">
@@ -338,7 +344,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
 
 <div class="pane" id="today">
 <div class="panel">
-<button class="back" data-home type="button">← 메뉴로 돌아가기</button>
+<button class="back" data-home type="button">← 처음 화면으로</button>
   <div class="wrap">
     <h2 class="reveal">오늘의 예배</h2>
     <div class="grid">
@@ -360,7 +366,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
 <!-- 사진 게시판 (파란 뷰어 + 사진 목록 + 올리기) -->
 <div class="pane" id="music">
 <div class="panel">
-<button class="back" data-home type="button">← 메뉴로 돌아가기</button>
+<button class="back" data-home type="button">← 처음 화면으로</button>
 <h2 class="reveal">좋은 찬양</h2>
 <p class="muted reveal">유튜브 주소를 올리면 첫 화면 가운데 창에 고정되어 올라온 순서대로 이어서 흘러나옵니다.</p>
 <div class="card reveal d1"><div id="music-list"><p class="muted">불러오는 중입니다...</p></div></div>
@@ -381,7 +387,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
 
 <div class="pane" id="gallery">
 <div class="panel">
-<button class="back" data-home type="button">← 메뉴로 돌아가기</button>
+<button class="back" data-home type="button">← 처음 화면으로</button>
   <div class="wrap">
     <h2 class="reveal">사진 게시판</h2>
     <div class="viewer reveal" id="viewer">
@@ -416,7 +422,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
 <!-- 좋은 글 게시판 -->
 <div class="pane" id="articles">
 <div class="panel">
-<button class="back" data-home type="button">← 메뉴로 돌아가기</button>
+<button class="back" data-home type="button">← 처음 화면으로</button>
   <div class="wrap">
     <h2 class="reveal">좋은 글</h2>
     <div class="card reveal d1">
@@ -440,7 +446,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
 
 <div class="pane" id="visit">
 <div class="panel">
-<button class="back" data-home type="button">← 메뉴로 돌아가기</button>
+<button class="back" data-home type="button">← 처음 화면으로</button>
   <div class="wrap">
     <h2 class="reveal">오시는 길</h2>
     <div class="card reveal d1">
@@ -1097,6 +1103,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   }
 
   document.getElementById('unlock-btn').addEventListener('click', unlockCenter);
+  document.querySelectorAll('.pane').forEach(p => document.getElementById('hero-pane').appendChild(p));
   window.addEventListener('resize', layoutAll);
   bindForm(document.getElementById('form-music'), 'music');
   loadMusic();
