@@ -39,10 +39,9 @@
   nav li:nth-child(6) a{--c:var(--sky)}
   nav li:nth-child(7) a{--c:var(--green)}
   nav li:nth-child(8) a{--c:var(--indigo)}
-  nav li:nth-child(9) a{--c:var(--rose)}
 
   /* ---------- 히어로 (움직이는 배경) ---------- */
-  .hero{position:relative;overflow:hidden;padding:84px 0 120px;text-align:center;color:#fff;background:linear-gradient(120deg,#312e81,#4f46e5,#0284c7,#0d9488);background-size:300% 300%;animation:gradientShift 14s ease infinite}
+  .hero{position:relative;overflow:hidden;padding:36px 0 30px;text-align:center;color:#fff;background:linear-gradient(120deg,#312e81,#4f46e5,#0284c7,#0d9488);background-size:300% 300%;animation:gradientShift 14s ease infinite}
   @keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
   .blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.45;pointer-events:none;animation:float 12s ease-in-out infinite}
   .blob.b1{width:260px;height:260px;background:#f59e0b;top:-70px;left:-60px}
@@ -50,21 +49,19 @@
   .blob.b3{width:200px;height:200px;background:#22d3ee;top:30%;left:60%;animation-delay:-8s}
   @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-24px) scale(1.06)}66%{transform:translate(-24px,18px) scale(.96)}}
   .hero .wrap{position:relative;z-index:1}
-  .hero h1{margin:0 0 14px;font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:800;letter-spacing:-.01em;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.2)}
+  .hero h1{margin:0 0 8px;font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:800;letter-spacing:-.01em;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.2)}
   .hero h1 .word{display:inline-block;opacity:0;transform:translateY(24px);animation:wordUp .7s var(--ease) forwards}
   @keyframes wordUp{to{opacity:1;transform:none}}
   .hero p{margin:0 auto;max-width:620px;color:#e0ebff;opacity:0;animation:fadeIn 1s .6s var(--ease) forwards}
   .hero .cta{opacity:0;animation:fadeIn 1s .9s var(--ease) forwards}
   @keyframes fadeIn{to{opacity:1}}
-  .hero-viewers{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:16px;width:100%;margin:40px 0 0}
-  .hv{position:relative;aspect-ratio:10/6;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:2px solid rgba(255,255,255,.4);box-shadow:0 26px 44px -22px rgba(0,0,0,.6);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
-  .hv:first-child{border-left:0;border-radius:0 20px 20px 0}
-  .hv:last-child{border-right:0;border-radius:20px 0 0 20px}
+  .hero-viewers{position:relative;z-index:1;width:100%;margin:22px 0 0}
+  .hv{position:absolute;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:2px solid rgba(255,255,255,.4);box-shadow:0 26px 44px -22px rgba(0,0,0,.6);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
   .hv:hover{transform:translateY(-6px);box-shadow:0 34px 52px -24px rgba(0,0,0,.65)}
   .hv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s var(--ease),transform 1.4s var(--ease)}
   .hv img.fade{opacity:0;transform:scale(1.06)}
   .hv .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#e0ebff;font-size:.92rem;font-weight:600}
-  .hero .scroll-hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:26px;height:40px;border:2px solid rgba(255,255,255,.7);border-radius:14px;z-index:1}
+  .hero .scroll-hint{display:none;position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:26px;height:40px;border:2px solid rgba(255,255,255,.7);border-radius:14px;z-index:1}
   .hero .scroll-hint::after{content:'';position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:#fff;animation:dot 1.8s ease-in-out infinite}
   @keyframes dot{0%{opacity:0;transform:translateY(0)}50%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 
@@ -157,6 +154,29 @@
   .msg{margin-top:8px;font-weight:700}
   footer{padding:30px 0 42px;color:var(--muted);font-size:.9rem;text-align:center;background:#fff;border-top:1px solid var(--line)}
 
+  /* ---------- 첫 화면 세 창 (흐름 전환, 찬양 고정) ---------- */
+  .hv-inner{position:absolute;inset:0;transition:transform .8s var(--ease),opacity .8s var(--ease)}
+  .hv-inner.leave{transform:translateX(-70px);opacity:0}
+  .hv-inner.arrive{transform:translateX(70px);opacity:0;transition:none}
+  .hv-item{position:absolute;inset:0;overflow:hidden}
+  .hv-item > img{width:100%;height:100%;object-fit:cover;display:block}
+  .hv-cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(15,23,42,.78));color:#fff;font-weight:700;font-size:.95rem;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hv-cap small{display:block;font-weight:500;opacity:.85;font-size:.8rem}
+  .hv-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.92);color:#dc2626;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 8px 20px -6px rgba(0,0,0,.5)}
+  .hv-art{height:100%;padding:22px;display:flex;flex-direction:column;justify-content:center;color:#fff;background:linear-gradient(135deg,#0d9488,#4f46e5 60%,#7c3aed)}
+  .hv-art h4{margin:0 0 10px;font-size:1.1rem}
+  .hv-art p{margin:0;opacity:.92;font-size:.92rem;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+  .hv-ph{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.05))}
+  .yt-wrap{position:absolute;inset:0;background:#000}
+  .hero-viewers .hv{transition:left .8s var(--ease),top .8s var(--ease),width .8s var(--ease),height .8s var(--ease),opacity .8s var(--ease),transform .4s var(--ease),box-shadow .4s var(--ease)}
+  #center-player{z-index:5;opacity:0;pointer-events:none}
+  .yt-wrap iframe{width:100%;height:100%;border:0;display:block}
+  .yt-bar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:linear-gradient(transparent,rgba(15,23,42,.88));color:#fff;font-size:.9rem}
+  .yt-bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .yt-bar button{flex:none;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.12);color:#fff;border-radius:10px;padding:6px 10px;cursor:pointer;font-family:inherit}
+  .hv.locked .yt-wrap{display:block}
+  .hv.locked .hv-inner{visibility:hidden}
+
   /* ---------- 메뉴 타일 & 창(모달) ---------- */
   #menu{padding:48px 0}
   .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -187,11 +207,9 @@
   @media (max-width:640px){
     body{font-size:16px}
     section{padding:44px 0}
-    .hero{padding:60px 0 96px}
+    .hero{padding:24px 0 20px}
     .hero-viewers{gap:8px}
     .hv{border-radius:14px}
-    .hv:first-child{border-radius:0 14px 14px 0}
-    .hv:last-child{border-radius:14px 0 0 14px}
     .hero-viewers{gap:8px}
     form.write .row{grid-template-columns:1fr}
     .stage{height:190px;gap:8px}
@@ -251,6 +269,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
         <li><a href="#about">교회소개</a></li>
         <li><a href="#worship">예배안내</a></li>
         <li><a href="#today">오늘의 예배</a></li>
+        <li><a href="#music">좋은 찬양</a></li>
         <li><a href="#gallery">사진</a></li>
         <li><a href="#articles">좋은 글</a></li>
         <li><a href="#visit">오시는 길</a></li>
@@ -268,9 +287,9 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
     <p><script>document.write(CHURCH.vision)</script></p>
   </div>
   <div class="hero-viewers" id="hero-viewers">
-    <div class="hv"><span class="ph">사진 준비 중</span><img alt="" id="hv-0"></div>
-    <div class="hv"><span class="ph">사진 준비 중</span><img alt="" id="hv-1"></div>
-    <div class="hv"><span class="ph">사진 준비 중</span><img alt="" id="hv-2"></div>
+    <div class="hv" id="center-player"><div class="yt-wrap"><div id="yt-player"></div>
+      <div class="yt-bar"><span id="yt-now"></span><button type="button" id="unlock-btn">고정 해제</button></div>
+    </div></div>
   </div>
   <div class="scroll-hint" aria-hidden="true"></div>
 </div>
@@ -281,6 +300,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
       <button class="tile" data-open="about" style="--c:var(--indigo)"><span class="t-title">교회 소개</span><span class="t-sub">말씀 위에 세워진 교회</span></button>
       <button class="tile" data-open="worship" style="--c:var(--amber)"><span class="t-title">예배 안내</span><span class="t-sub">예배 시간과 장소</span></button>
       <button class="tile" data-open="today" style="--c:var(--sky)"><span class="t-title">오늘의 예배</span><span class="t-sub">실시간 예배와 주보</span></button>
+      <button class="tile" data-open="music" style="--c:var(--rose)"><span class="t-title">좋은 찬양</span><span class="t-sub">유튜브로 올리는 찬양</span></button>
       <button class="tile" data-open="gallery" style="--c:var(--rose)"><span class="t-title">사진 게시판</span><span class="t-sub">교회의 순간들</span></button>
       <button class="tile" data-open="articles" style="--c:var(--green)"><span class="t-title">좋은 글</span><span class="t-sub">함께 나누는 글</span></button>
       <button class="tile" data-open="visit" style="--c:var(--violet)"><span class="t-title">오시는 길</span><span class="t-sub">주소와 지도</span></button>
@@ -338,6 +358,27 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
 </div>
 
 <!-- 사진 게시판 (파란 뷰어 + 사진 목록 + 올리기) -->
+<div class="modal" id="music" role="dialog" aria-modal="true" aria-label="좋은 찬양">
+<div class="panel">
+<button class="close" data-close aria-label="닫기">×</button>
+<h2 class="reveal">좋은 찬양</h2>
+<p class="muted reveal">유튜브 주소를 올리면 첫 화면 가운데 창에 고정되어 올라온 순서대로 이어서 흘러나옵니다.</p>
+<div class="card reveal d1"><div id="music-list"><p class="muted">불러오는 중입니다...</p></div></div>
+<h3 class="sub reveal">찬양 올리기</h3>
+<form class="write reveal d1" id="form-music" data-board="music" data-youtube="1">
+  <input class="f-title" maxlength="120" placeholder="곡명" required>
+  <div class="row">
+    <input class="f-author" maxlength="40" placeholder="가수 / 팀 (선택)">
+    <input class="f-password" type="password" minlength="4" maxlength="30" placeholder="수정·삭제용 비밀번호 (4자 이상)" required>
+  </div>
+  <input class="f-link" maxlength="500" placeholder="유튜브 주소 (예: https://youtu.be/...)" required>
+  <textarea class="f-body" maxlength="5000" placeholder="한 줄 메모 (선택)"></textarea>
+  <div><button class="btn" type="submit">찬양 올리기</button></div>
+  <div class="msg"></div>
+</form>
+</div>
+</div>
+
 <div class="modal" id="gallery" role="dialog" aria-modal="true" aria-label="gallery">
 <div class="panel">
 <button class="close" data-close aria-label="닫기">×</button>
@@ -489,6 +530,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
     if (!m || !m.classList.contains('modal')) return;
     document.querySelectorAll('.modal.open').forEach(x => x.classList.remove('open'));
     m.classList.add('open');
+    if (id === 'music' && window.lockCenter) lockCenter();
     m.querySelector('.panel').scrollTop = 0;
     document.body.classList.add('lock');
     m.querySelectorAll('.reveal').forEach(el => {
@@ -515,12 +557,13 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
     }
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-  if (location.hash) openModal(location.hash.slice(1));
 </script>
 
 <script>
   // ===== 공통 게시판 함수 =====
   const MAX_BYTES = 10 * 1024 * 1024;
+  let musicRows = [];
+  let articleRows = [];
 
   async function fetchPosts(board) {
     const res = await fetch(API_URL + '?board=' + encodeURIComponent(board));
@@ -546,6 +589,11 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
       e.preventDefault();
       const fileInput = form.querySelector('.f-file');
       const file = fileInput && fileInput.files[0];
+      if (form.dataset.youtube && !ytId(form.querySelector('.f-link').value.trim())) {
+        msg.style.color = '#c0392b';
+        msg.textContent = '유튜브 주소를 확인해 주세요. (예: https://youtu.be/...)';
+        return;
+      }
       msg.style.color = 'var(--muted)';
       if (file && file.size > MAX_BYTES) {
         msg.style.color = '#c0392b';
@@ -580,6 +628,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
         form.reset();
         if (board === 'photo') loadPhotos();
         else if (board === 'articles') loadArticles();
+        else if (board === 'music') loadMusic();
       } catch (err) {
         msg.style.color = '#c0392b';
         msg.textContent = '등록하지 못했습니다: ' + err.message;
@@ -641,6 +690,8 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
     articlesList.appendChild(emptyNote('불러오는 중입니다...'));
     try {
       const rows = await fetchPosts('articles');
+      articleRows = rows;
+      if (window.refreshHero) refreshHero();
       articlesList.innerHTML = '';
       if (!rows.length) { articlesList.appendChild(emptyNote('아직 올라온 글이 없습니다.')); return; }
       rows.forEach((r, i) => articlesList.appendChild(postCard(r, i)));
@@ -690,29 +741,9 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
     dotsEl.appendChild(b);
   });
 
-  // 히어로의 세 뷰어창에 같은 순서로 사진을 넣습니다 (바뀔 때 살짝 페이드)
-  const heroImgs = [0, 1, 2].map(i => document.getElementById('hv-' + i));
-  function setHeroImg(img, url, title) {
-    if (!img.getAttribute('src')) {
-      img.src = url; img.alt = title;
-      return;
-    }
-    img.classList.add('fade');
-    setTimeout(() => { img.src = url; img.alt = title; img.classList.remove('fade'); }, 500);
-  }
-  function paintHero() {
-    const n = photos.length;
-    if (!n) return;
-    heroImgs.forEach((img, k) => {
-      const p = photos[(pos + k) % n];
-      setHeroImg(img, p.fileUrl, p.title);
-    });
-  }
-
   // 세 칸에 현재 사진들을 넣습니다
   function paint() {
     const n = photos.length;
-    paintHero();
     stage.classList.toggle('hide-1', n === 1);
     stage.classList.toggle('hide-2', n === 2);
     slots.forEach((slot, k) => {
@@ -773,6 +804,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
       const images = rows.filter(r => r.fileUrl && (r.fileType || '').startsWith('image/'));
       photos = images;
       pos = 0;
+      if (window.refreshHero) refreshHero();
 
       photoList.innerHTML = '';
       if (!images.length) {
@@ -804,6 +836,259 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
 
   bindForm(document.getElementById('form-photo'), 'photo');
   loadPhotos();
+</script>
+
+<script>
+  // ===== 첫 화면 세 창: 오른쪽 작은 창 → 가운데 큰 창 → 왼쪽 작은 창으로 흘러감 =====
+  const YT_RE = /(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/;
+  function ytId(url) { const m = String(url || '').match(YT_RE); return m ? m[1] : ''; }
+
+  const heroEl = document.getElementById('hero-viewers');
+  const centerEl = document.getElementById('center-player');
+  const GAP = 16;
+  let items = [];        // 흘러가는 창들 { el, pos, data }
+  let queue = [];        // 세 게시판을 번갈아 섞은 순서
+  let qIdx = 0;
+  let centerLocked = false;
+  let playlist = [];     // 찬양 재생 순서 (오래된 것부터)
+  let plIdx = 0;
+  let ytPlayer = null;
+
+  // 위치 0=왼쪽 작은 창, 1=가운데 큰 창, 2=오른쪽 작은 창, 3=오른쪽 바깥, -1=왼쪽 바깥
+  // 가로 비율은 작은 창 : 가운데 창 = 1 : 1.3, 세로는 모두 10:6
+  function geom(p) {
+    const W = heroEl.clientWidth;
+    const wS = (W - 2 * GAP) / 3.3;
+    const wC = wS * 1.3;
+    const H = wC * 0.6;
+    let x, w;
+    if (p === 0) { x = 0; w = wS; }
+    else if (p === 1) { x = wS + GAP; w = wC; }
+    else if (p === 2) { x = W - wS; w = wS; }
+    else if (p === 3) { x = W + GAP; w = wS; }
+    else { x = -wS - GAP; w = wS; }
+    const h = w * 0.6;
+    return { x, y: (H - h) / 2, w, h, H };
+  }
+
+  function place(el, p) {
+    const g = geom(p);
+    el.style.left = g.x + 'px';
+    el.style.top = g.y + 'px';
+    el.style.width = g.w + 'px';
+    el.style.height = g.h + 'px';
+    el.style.opacity = (p >= 0 && p <= 2) ? 1 : 0;
+  }
+
+  function layoutAll() {
+    const g1 = geom(1);
+    heroEl.style.height = g1.H + 'px';
+    items.forEach(it => place(it.el, it.pos));
+    if (centerLocked) { place(centerEl, 1); centerEl.style.opacity = 1; centerEl.style.pointerEvents = 'auto'; }
+    else { place(centerEl, 1); centerEl.style.opacity = 0; }
+    const c = items.find(it => it.pos === 1);
+    if (c && centerLocked) c.el.style.opacity = 0;
+  }
+
+  function itemsOf(kind) {
+    if (kind === 'photo') return photos;
+    if (kind === 'music') return musicRows.filter(r => ytId(r.link));
+    return articleRows;
+  }
+
+  function placeholder() {
+    const d = document.createElement('div');
+    d.className = 'hv-ph';
+    d.textContent = '곧 새로운 소식이 올라옵니다';
+    return d;
+  }
+
+  function buildItem(kind, r) {
+    const wrap = document.createElement('div');
+    wrap.className = 'hv-item';
+    if (kind === 'photo') {
+      const img = document.createElement('img');
+      img.src = r.fileUrl; img.alt = r.title;
+      const cap = document.createElement('div');
+      cap.className = 'hv-cap';
+      cap.textContent = r.title;
+      wrap.append(img, cap);
+    } else if (kind === 'music') {
+      const img = document.createElement('img');
+      img.src = 'https://i.ytimg.com/vi/' + ytId(r.link) + '/hqdefault.jpg';
+      img.alt = r.title;
+      const play = document.createElement('div');
+      play.className = 'hv-play';
+      play.textContent = '▶';
+      const cap = document.createElement('div');
+      cap.className = 'hv-cap';
+      cap.textContent = r.title;
+      if (r.author) { const sm = document.createElement('small'); sm.textContent = r.author; cap.appendChild(sm); }
+      wrap.append(img, play, cap);
+    } else if (kind === 'article') {
+      const art = document.createElement('div');
+      art.className = 'hv-art';
+      const h4 = document.createElement('h4');
+      h4.textContent = r.title;
+      const p = document.createElement('p');
+      p.textContent = r.body || '';
+      art.append(h4, p);
+      wrap.appendChild(art);
+    } else {
+      return placeholder();
+    }
+    return wrap;
+  }
+
+  // 세 게시판의 최근 글을 번갈아 섞어서 한 줄로 만듭니다
+  function buildQueue() {
+    const lists = ['photo', 'music', 'article'].map(k => itemsOf(k).slice(0, 8).map(r => ({ kind: k, r })));
+    const q = [];
+    const n = Math.max(...lists.map(l => l.length), 0);
+    for (let i = 0; i < n; i++) lists.forEach(l => { if (l[i]) q.push(l[i]); });
+    queue = q.length ? q : [{ kind: 'none' }];
+    if (qIdx >= queue.length) qIdx = 0;
+  }
+
+  function makeEl(entry) {
+    const el = document.createElement('div');
+    el.className = 'hv';
+    el.appendChild(buildItem(entry.kind, entry.r));
+    heroEl.appendChild(el);
+    return el;
+  }
+
+  function nextEntry() {
+    const e = queue[qIdx % queue.length];
+    qIdx++;
+    return e;
+  }
+
+  // 처음 세 창을 자리에 놓습니다 (움직임 없이)
+  function initHero() {
+    buildQueue();
+    items = [0, 1, 2].map(p => {
+      const el = makeEl(nextEntry());
+      el.style.transition = 'none';
+      place(el, p);
+      void el.offsetWidth;
+      el.style.transition = '';
+      return { el, pos: p };
+    });
+    layoutAll();
+  }
+
+  function refreshHero() {
+    if (!items.length) return initHero();
+    buildQueue();
+  }
+
+  // 모든 창이 왼쪽으로 한 칸씩 이동하고, 오른쪽 바깥에서 새 창이 들어옴
+  function step() {
+    if (centerLocked) return schedule();
+    items.forEach(it => { it.pos -= 1; place(it.el, it.pos); });
+    items.filter(it => it.pos < 0).forEach(it => setTimeout(() => it.el.remove(), 850));
+    items = items.filter(it => it.pos >= 0);
+
+    const el = makeEl(nextEntry());
+    el.style.transition = 'none';
+    place(el, 3);
+    void el.offsetWidth;
+    el.style.transition = '';
+    items.push({ el, pos: 3 });
+    place(el, 2);
+    items[items.length - 1].pos = 2;
+    schedule();
+  }
+  function schedule() { setTimeout(step, 4000 + Math.random() * 1000); }
+
+  // ----- 좋은 찬양: 가운데 창 고정 + 유튜브 순차 재생 -----
+  function buildPlaylist() {
+    playlist = musicRows.filter(r => ytId(r.link)).slice().reverse()
+      .map(r => ({ id: ytId(r.link), title: r.title, author: r.author || '' }));
+    if (plIdx >= playlist.length) plIdx = 0;
+  }
+
+  function ensureYT(cb) {
+    if (window.YT && window.YT.Player) return cb();
+    window.onYouTubeIframeAPIReady = cb;
+    if (!document.getElementById('yt-api')) {
+      const t = document.createElement('script');
+      t.id = 'yt-api';
+      t.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(t);
+    }
+  }
+
+  function createPlayer() {
+    ytPlayer = new YT.Player('yt-player', {
+      width: '100%',
+      height: '100%',
+      playerVars: { autoplay: 1, rel: 0, playsinline: 1 },
+      events: {
+        onReady: () => playCurrent(),
+        onStateChange: e => { if (e.data === YT.PlayerState.ENDED) playNext(); },
+        onError: () => playNext()
+      }
+    });
+  }
+
+  function playCurrent() {
+    if (!ytPlayer || !playlist.length) return;
+    const s = playlist[plIdx];
+    ytPlayer.loadVideoById(s.id);
+    document.getElementById('yt-now').textContent =
+      (plIdx + 1) + ' / ' + playlist.length + '  ' + s.title + (s.author ? ' · ' + s.author : '');
+  }
+
+  function playNext() {
+    if (!playlist.length) return;
+    plIdx = (plIdx + 1) % playlist.length;
+    playCurrent();
+  }
+
+  function lockCenter() {
+    buildPlaylist();
+    if (!playlist.length) return;
+    centerLocked = true;
+    plIdx = 0;
+    layoutAll();
+    ensureYT(() => { if (ytPlayer) playCurrent(); else createPlayer(); });
+  }
+
+  function unlockCenter() {
+    centerLocked = false;
+    layoutAll();
+    if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
+  }
+  window.lockCenter = lockCenter;
+  window.refreshHero = refreshHero;
+
+  async function loadMusic() {
+    const list = document.getElementById('music-list');
+    list.innerHTML = '';
+    list.appendChild(emptyNote('불러오는 중입니다...'));
+    try {
+      const rows = await fetchPosts('music');
+      musicRows = rows;
+      list.innerHTML = '';
+      if (!rows.length) list.appendChild(emptyNote('아직 올라온 찬양이 없습니다.'));
+      else rows.forEach((r, i) => list.appendChild(postCard(r, i)));
+      buildPlaylist();
+      refreshHero();
+    } catch (err) {
+      list.innerHTML = '';
+      list.appendChild(emptyNote('찬양을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'));
+    }
+  }
+
+  document.getElementById('unlock-btn').addEventListener('click', unlockCenter);
+  window.addEventListener('resize', layoutAll);
+  bindForm(document.getElementById('form-music'), 'music');
+  loadMusic();
+  initHero();
+  schedule();
+  if (location.hash) openModal(location.hash.slice(1));
 </script>
 </body>
 </html>
