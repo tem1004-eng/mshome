@@ -185,17 +185,17 @@
   .tile:focus-visible{outline:2px solid var(--c);outline-offset:3px}
   .t-title{display:block;font-weight:800;font-size:1.1rem;color:var(--ink)}
   .t-sub{display:block;color:var(--muted);font-size:.9rem;margin-top:4px}
-  .modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-  .modal.open{display:flex;animation:fadeIn .3s var(--ease)}
-  .panel{position:relative;width:min(980px,100%);max-height:88vh;overflow:auto;background:var(--bg);border-radius:22px;padding:34px 30px 30px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);animation:pop .35s var(--ease)}
-  @keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
-  .close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:12px;border:0;background:#e9eef6;color:var(--ink);font-size:1.4rem;cursor:pointer;line-height:1;transition:background .2s}
-  .close:hover{background:#dbe4f0}
-  body.lock{overflow:hidden}
+  /* 메뉴를 누르면 메뉴 아래 내용이 바뀌는 방식 */
+  .pane{display:none;max-width:980px;margin:0 auto;padding:44px 18px 24px;scroll-margin-top:84px}
+  .pane.open{display:block;animation:fadeIn .5s var(--ease)}
+  .pane .panel{width:auto;max-height:none;overflow:visible;background:none;border-radius:0;padding:0;box-shadow:none;animation:none}
+  body.pane-view #menu{display:none}
+  .back{display:inline-block;margin:0 0 20px;padding:9px 16px;border-radius:12px;border:1px solid #c7d2fe;background:#fff;color:var(--accent);font-family:inherit;font-weight:700;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s}
+  .back:hover{transform:translateY(-2px);box-shadow:0 10px 18px -12px rgba(79,70,229,.6)}
   @media (max-width:640px){
     .tiles{grid-template-columns:1fr 1fr;gap:10px}
     .tile{padding:16px}
-    .panel{padding:28px 16px 18px;border-radius:18px}
+    .pane{padding:28px 14px 20px}
   }
 
   /* ---------- 맨 위로 버튼 ---------- */
@@ -308,9 +308,9 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   </div>
 </section>
 
-<div class="modal" id="about" role="dialog" aria-modal="true" aria-label="about">
+<div class="pane" id="about">
 <div class="panel">
-<button class="close" data-close aria-label="닫기">×</button>
+<button class="back" data-home type="button">← 메뉴로 돌아가기</button>
   <div class="wrap">
     <h2 class="reveal">교회 소개</h2>
     <div class="card reveal d1">
@@ -321,9 +321,9 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
 </div>
 </div>
 
-<div class="modal" id="worship" role="dialog" aria-modal="true" aria-label="worship">
+<div class="pane" id="worship">
 <div class="panel">
-<button class="close" data-close aria-label="닫기">×</button>
+<button class="back" data-home type="button">← 메뉴로 돌아가기</button>
   <div class="wrap">
     <h2 class="reveal">예배 안내</h2>
     <div class="reveal d1">
@@ -336,9 +336,9 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
 </div>
 </div>
 
-<div class="modal" id="today" role="dialog" aria-modal="true" aria-label="today">
+<div class="pane" id="today">
 <div class="panel">
-<button class="close" data-close aria-label="닫기">×</button>
+<button class="back" data-home type="button">← 메뉴로 돌아가기</button>
   <div class="wrap">
     <h2 class="reveal">오늘의 예배</h2>
     <div class="grid">
@@ -358,9 +358,9 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
 </div>
 
 <!-- 사진 게시판 (파란 뷰어 + 사진 목록 + 올리기) -->
-<div class="modal" id="music" role="dialog" aria-modal="true" aria-label="좋은 찬양">
+<div class="pane" id="music">
 <div class="panel">
-<button class="close" data-close aria-label="닫기">×</button>
+<button class="back" data-home type="button">← 메뉴로 돌아가기</button>
 <h2 class="reveal">좋은 찬양</h2>
 <p class="muted reveal">유튜브 주소를 올리면 첫 화면 가운데 창에 고정되어 올라온 순서대로 이어서 흘러나옵니다.</p>
 <div class="card reveal d1"><div id="music-list"><p class="muted">불러오는 중입니다...</p></div></div>
@@ -379,9 +379,9 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
 </div>
 </div>
 
-<div class="modal" id="gallery" role="dialog" aria-modal="true" aria-label="gallery">
+<div class="pane" id="gallery">
 <div class="panel">
-<button class="close" data-close aria-label="닫기">×</button>
+<button class="back" data-home type="button">← 메뉴로 돌아가기</button>
   <div class="wrap">
     <h2 class="reveal">사진 게시판</h2>
     <div class="viewer reveal" id="viewer">
@@ -414,9 +414,9 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
 </div>
 
 <!-- 좋은 글 게시판 -->
-<div class="modal" id="articles" role="dialog" aria-modal="true" aria-label="articles">
+<div class="pane" id="articles">
 <div class="panel">
-<button class="close" data-close aria-label="닫기">×</button>
+<button class="back" data-home type="button">← 메뉴로 돌아가기</button>
   <div class="wrap">
     <h2 class="reveal">좋은 글</h2>
     <div class="card reveal d1">
@@ -438,9 +438,9 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
 </div>
 </div>
 
-<div class="modal" id="visit" role="dialog" aria-modal="true" aria-label="visit">
+<div class="pane" id="visit">
 <div class="panel">
-<button class="close" data-close aria-label="닫기">×</button>
+<button class="back" data-home type="button">← 메뉴로 돌아가기</button>
   <div class="wrap">
     <h2 class="reveal">오시는 길</h2>
     <div class="card reveal d1">
@@ -524,39 +524,53 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
 
   toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
 
-  // ----- 창 열기 / 닫기 -----
-  function openModal(id) {
-    const m = document.getElementById(id);
-    if (!m || !m.classList.contains('modal')) return;
-    document.querySelectorAll('.modal.open').forEach(x => x.classList.remove('open'));
-    m.classList.add('open');
-    if (id === 'music' && window.lockCenter) lockCenter();
-    m.querySelector('.panel').scrollTop = 0;
-    document.body.classList.add('lock');
-    m.querySelectorAll('.reveal').forEach(el => {
+  // ----- 메뉴를 누르면 메뉴 아래 내용이 바뀌는 방식 -----
+  function showPane(id) {
+    const pane = document.getElementById(id);
+    if (!pane || !pane.classList.contains('pane')) return false;
+    document.querySelectorAll('.pane.open').forEach(x => x.classList.remove('open'));
+    pane.classList.add('open');
+    document.body.classList.add('pane-view');
+    pane.querySelectorAll('.reveal').forEach(el => {
       if (reduceMotion) el.classList.add('in'); else io.observe(el);
     });
+    if (id === 'music' && window.lockCenter) lockCenter();
+    pane.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    return true;
   }
-  function closeModal() {
-    document.querySelectorAll('.modal.open').forEach(x => x.classList.remove('open'));
-    document.body.classList.remove('lock');
+  function showHome() {
+    document.querySelectorAll('.pane.open').forEach(x => x.classList.remove('open'));
+    document.body.classList.remove('pane-view');
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   }
+  function openModal(id) { return showPane(id); }
   document.addEventListener('click', e => {
     const opener = e.target.closest('[data-open]');
-    if (opener) { e.preventDefault(); openModal(opener.dataset.open); history.replaceState(null, '', '#' + opener.dataset.open); return; }
-    if (e.target.classList.contains('modal') || e.target.closest('[data-close]')) { closeModal(); return; }
+    if (opener) {
+      e.preventDefault();
+      showPane(opener.dataset.open);
+      history.replaceState(null, '', '#' + opener.dataset.open);
+      return;
+    }
+    if (e.target.closest('[data-home]')) {
+      e.preventDefault();
+      showHome();
+      history.replaceState(null, '', '#top');
+      return;
+    }
     const a = e.target.closest('a[href^="#"]');
     if (a) {
       const id = a.getAttribute('href').slice(1);
-      if (id === 'top') { closeModal(); return; }
-      if (document.getElementById(id) && document.getElementById(id).classList.contains('modal')) {
+      if (id === 'top') { e.preventDefault(); showHome(); history.replaceState(null, '', '#top'); return; }
+      const el = document.getElementById(id);
+      if (el && el.classList.contains('pane')) {
         e.preventDefault();
-        openModal(id);
+        showPane(id);
         history.replaceState(null, '', '#' + id);
       }
     }
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') showHome(); });
 </script>
 
 <script>
