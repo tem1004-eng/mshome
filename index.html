@@ -151,6 +151,27 @@
   .msg{margin-top:8px;font-weight:700}
   footer{padding:30px 0 42px;color:var(--muted);font-size:.9rem;text-align:center;background:#fff;border-top:1px solid var(--line)}
 
+  /* ---------- 메뉴 타일 & 창(모달) ---------- */
+  #menu{padding:48px 0}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .tile{text-align:left;border:0;background:#fff;border-radius:18px;padding:22px;cursor:pointer;font-family:inherit;border-top:4px solid var(--c);box-shadow:0 1px 2px rgba(16,24,40,.05);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .tile:hover{transform:translateY(-4px);box-shadow:0 18px 30px -20px rgba(30,58,95,.5)}
+  .tile:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+  .t-title{display:block;font-weight:800;font-size:1.1rem;color:var(--ink)}
+  .t-sub{display:block;color:var(--muted);font-size:.9rem;margin-top:4px}
+  .modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .modal.open{display:flex;animation:fadeIn .3s var(--ease)}
+  .panel{position:relative;width:min(980px,100%);max-height:88vh;overflow:auto;background:var(--bg);border-radius:22px;padding:34px 30px 30px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);animation:pop .35s var(--ease)}
+  @keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+  .close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:12px;border:0;background:#e9eef6;color:var(--ink);font-size:1.4rem;cursor:pointer;line-height:1;transition:background .2s}
+  .close:hover{background:#dbe4f0}
+  body.lock{overflow:hidden}
+  @media (max-width:640px){
+    .tiles{grid-template-columns:1fr 1fr;gap:10px}
+    .tile{padding:16px}
+    .panel{padding:28px 16px 18px;border-radius:18px}
+  }
+
   /* ---------- 맨 위로 버튼 ---------- */
   #to-top{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:14px;border:0;cursor:pointer;background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;box-shadow:0 12px 24px -10px rgba(79,70,229,.8);opacity:0;transform:translateY(20px) scale(.9);pointer-events:none;transition:opacity .35s var(--ease),transform .35s var(--ease);z-index:60}
   #to-top.show{opacity:1;transform:none;pointer-events:auto}
@@ -248,7 +269,22 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   <div class="scroll-hint" aria-hidden="true"></div>
 </div>
 
-<section id="about">
+<section id="menu">
+  <div class="wrap">
+    <div class="tiles">
+      <button class="tile" data-open="about" style="--c:var(--indigo)"><span class="t-title">교회 소개</span><span class="t-sub">말씀 위에 세워진 교회</span></button>
+      <button class="tile" data-open="worship" style="--c:var(--amber)"><span class="t-title">예배 안내</span><span class="t-sub">예배 시간과 장소</span></button>
+      <button class="tile" data-open="today" style="--c:var(--sky)"><span class="t-title">오늘의 예배</span><span class="t-sub">실시간 예배와 주보</span></button>
+      <button class="tile" data-open="gallery" style="--c:var(--rose)"><span class="t-title">사진 게시판</span><span class="t-sub">교회의 순간들</span></button>
+      <button class="tile" data-open="articles" style="--c:var(--green)"><span class="t-title">좋은 글</span><span class="t-sub">함께 나누는 글</span></button>
+      <button class="tile" data-open="visit" style="--c:var(--violet)"><span class="t-title">오시는 길</span><span class="t-sub">주소와 지도</span></button>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="about" role="dialog" aria-modal="true" aria-label="about">
+<div class="panel">
+<button class="close" data-close aria-label="닫기">×</button>
   <div class="wrap">
     <h2 class="reveal">교회 소개</h2>
     <div class="card reveal d1">
@@ -256,9 +292,12 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
       <p class="muted"><script>document.write(CHURCH.pastor)</script></p>
     </div>
   </div>
-</section>
+</div>
+</div>
 
-<section id="worship">
+<div class="modal" id="worship" role="dialog" aria-modal="true" aria-label="worship">
+<div class="panel">
+<button class="close" data-close aria-label="닫기">×</button>
   <div class="wrap">
     <h2 class="reveal">예배 안내</h2>
     <div class="reveal d1">
@@ -268,9 +307,12 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
       </table>
     </div>
   </div>
-</section>
+</div>
+</div>
 
-<section id="today">
+<div class="modal" id="today" role="dialog" aria-modal="true" aria-label="today">
+<div class="panel">
+<button class="close" data-close aria-label="닫기">×</button>
   <div class="wrap">
     <h2 class="reveal">오늘의 예배</h2>
     <div class="grid">
@@ -286,10 +328,13 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
       </div>
     </div>
   </div>
-</section>
+</div>
+</div>
 
 <!-- 사진 게시판 (파란 뷰어 + 사진 목록 + 올리기) -->
-<section id="gallery">
+<div class="modal" id="gallery" role="dialog" aria-modal="true" aria-label="gallery">
+<div class="panel">
+<button class="close" data-close aria-label="닫기">×</button>
   <div class="wrap">
     <h2 class="reveal">사진 게시판</h2>
     <div class="viewer reveal" id="viewer">
@@ -318,10 +363,13 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
       <div class="msg"></div>
     </form>
   </div>
-</section>
+</div>
+</div>
 
 <!-- 좋은 글 게시판 -->
-<section id="articles">
+<div class="modal" id="articles" role="dialog" aria-modal="true" aria-label="articles">
+<div class="panel">
+<button class="close" data-close aria-label="닫기">×</button>
   <div class="wrap">
     <h2 class="reveal">좋은 글</h2>
     <div class="card reveal d1">
@@ -340,9 +388,12 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
       <div class="msg"></div>
     </form>
   </div>
-</section>
+</div>
+</div>
 
-<section id="visit">
+<div class="modal" id="visit" role="dialog" aria-modal="true" aria-label="visit">
+<div class="panel">
+<button class="close" data-close aria-label="닫기">×</button>
   <div class="wrap">
     <h2 class="reveal">오시는 길</h2>
     <div class="card reveal d1">
@@ -352,7 +403,8 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
     </div>
     <iframe class="map reveal d2" id="map" title="교회 위치" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
-</section>
+</div>
+</div>
 
 <footer>
   <div class="wrap">
@@ -424,6 +476,40 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   onScroll();
 
   toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+
+  // ----- 창 열기 / 닫기 -----
+  function openModal(id) {
+    const m = document.getElementById(id);
+    if (!m || !m.classList.contains('modal')) return;
+    document.querySelectorAll('.modal.open').forEach(x => x.classList.remove('open'));
+    m.classList.add('open');
+    m.querySelector('.panel').scrollTop = 0;
+    document.body.classList.add('lock');
+    m.querySelectorAll('.reveal').forEach(el => {
+      if (reduceMotion) el.classList.add('in'); else io.observe(el);
+    });
+  }
+  function closeModal() {
+    document.querySelectorAll('.modal.open').forEach(x => x.classList.remove('open'));
+    document.body.classList.remove('lock');
+  }
+  document.addEventListener('click', e => {
+    const opener = e.target.closest('[data-open]');
+    if (opener) { e.preventDefault(); openModal(opener.dataset.open); history.replaceState(null, '', '#' + opener.dataset.open); return; }
+    if (e.target.classList.contains('modal') || e.target.closest('[data-close]')) { closeModal(); return; }
+    const a = e.target.closest('a[href^="#"]');
+    if (a) {
+      const id = a.getAttribute('href').slice(1);
+      if (id === 'top') { closeModal(); return; }
+      if (document.getElementById(id) && document.getElementById(id).classList.contains('modal')) {
+        e.preventDefault();
+        openModal(id);
+        history.replaceState(null, '', '#' + id);
+      }
+    }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  if (location.hash) openModal(location.hash.slice(1));
 </script>
 
 <script>
