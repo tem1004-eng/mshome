@@ -23,7 +23,7 @@
   /* ---------- 머리글 ---------- */
   header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
   header.site.scrolled{box-shadow:0 10px 30px -18px rgba(28,36,51,.35)}
-  header.site .wrap{display:flex;align-items:center;justify-content:flex-start;gap:14px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  header.site .wrap{max-width:none;padding-left:14px;padding-right:14px;display:flex;align-items:center;justify-content:flex-start;gap:14px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
   .brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:1.1rem;color:#fff;text-decoration:none;padding:9px 16px 9px 12px;border-radius:14px;background:linear-gradient(135deg,var(--indigo),var(--violet));box-shadow:0 6px 16px -6px rgba(79,70,229,.55);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
   .brand:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 12px 24px -8px rgba(79,70,229,.6)}
   .brand svg{width:18px;height:18px;flex:none}
@@ -221,7 +221,7 @@
   @media (max-width:640px){
     body{font-size:16px}
     html{scroll-padding-top:120px}
-    header.site .wrap{min-height:0;padding-top:6px;padding-bottom:6px;gap:8px}
+    header.site .wrap{min-height:0;padding-top:6px;padding-bottom:6px;gap:8px;padding-left:10px;padding-right:10px}
     .brand{font-size:.98rem;padding:7px 12px 7px 9px;border-radius:12px}
     .brand svg{width:15px;height:15px}
     nav{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
