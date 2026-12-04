@@ -220,6 +220,35 @@
 
   @media (max-width:640px){
     body{font-size:16px}
+    html{scroll-padding-top:120px}
+    header.site .wrap{min-height:0;padding-top:6px;padding-bottom:6px;gap:8px}
+    .brand{font-size:.98rem;padding:7px 12px 7px 9px;border-radius:12px}
+    .brand svg{width:15px;height:15px}
+    nav{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    nav::-webkit-scrollbar{display:none}
+    nav ul{flex-wrap:nowrap;gap:6px;padding-bottom:2px}
+    nav a{white-space:nowrap;padding:7px 11px;font-size:.84rem}
+    .hero-title h1{font-size:1.45rem;line-height:1.35}
+    .hero-title p{font-size:.92rem}
+    .hv-cap{font-size:.78rem;padding:18px 8px 8px}
+    .hv-cap small{font-size:.7rem}
+    .hv-play{width:38px;height:38px;font-size:14px}
+    .hv-art{padding:12px}
+    .hv-art h4{font-size:.9rem;margin-bottom:6px}
+    .hv-art p{font-size:.78rem;-webkit-line-clamp:3}
+    .list-row .btn{font-size:.92rem;padding:10px 18px}
+    .yt-bar{font-size:.8rem;padding:8px 10px}
+    .yt-bar button{padding:4px 8px;font-size:.78rem}
+    #hero-pane{padding:0 10px 6px}
+    #hero-pane .pane{padding:20px 16px 20px;border-radius:18px}
+    .pane h2{font-size:1.25rem}
+    .card{padding:16px 16px}
+    .thumbs{grid-template-columns:repeat(2,1fr);gap:8px}
+    .post h3{font-size:.98rem}
+    .map{height:240px}
+    .tile{padding:16px 14px}
+    .t-title{font-size:1rem}
+    .t-sub{font-size:.8rem}
     section{padding:44px 0}
     .hero{padding:24px 0 20px}
     .hero-viewers{gap:8px}
@@ -228,6 +257,9 @@
     form.write .row{grid-template-columns:1fr}
     .stage{height:190px;gap:8px}
     .viewer{padding:14px}
+  }
+  @media (hover:none){
+    .card:hover,.tile:hover,.btn:hover,.brand:hover,nav a:hover,.back:hover,.hv:hover{transform:none}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -825,7 +857,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   function schedule() {
     clearTimeout(timer);
     if (photos.length <= 1) return;
-    timer = setTimeout(next, 4000 + Math.random() * 1000);
+    timer = setTimeout(next, 3500);
   }
 
   viewerEl.addEventListener('mouseenter', () => { hovering = true; clearTimeout(timer); });
@@ -891,7 +923,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   function ytId(url) { const m = String(url || '').match(YT_RE); return m ? m[1] : ''; }
 
   const heroEl = document.getElementById('hero-viewers');
-  const GAP = 16;
+  function gapPx() { return window.innerWidth < 640 ? 8 : 16; }
   let items = [];        // 흘러가는 창들 { el, pos }
   let queue = [];        // 세 게시판을 번갈아 섞은 순서
   let qIdx = 0;
@@ -903,6 +935,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   // 가로 비율은 작은 창 : 가운데 창 = 1 : 1.3, 세로는 모두 10:6
   function geom(p) {
     const W = heroEl.clientWidth;
+    const GAP = gapPx();
     const wS = (W - 2 * GAP) / 3.3;
     const wC = wS * 1.3;
     const H = wC * 0.6;
@@ -1034,7 +1067,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
 
   // 모든 창이 왼쪽으로 한 칸씩 이동하고, 오른쪽 바깥에서 새 창이 들어옴 (메뉴를 보는 중에는 멈춤)
   function step() {
-    if (document.body.classList.contains('pane-view')) return schedule();
+    if (document.body.classList.contains('pane-view') || document.body.classList.contains('music-view')) return heroSchedule();
     items.forEach(it => { it.pos -= 1; place(it.el, it.pos); });
     items.filter(it => it.pos < 0).forEach(it => setTimeout(() => it.el.remove(), 1350));
     items = items.filter(it => it.pos >= 0);
@@ -1046,9 +1079,9 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
     el.style.transition = '';
     place(el, 2);
     items.push({ el, pos: 2 });
-    schedule();
+    heroSchedule();
   }
-  function schedule() { setTimeout(step, 6000 + Math.random() * 1000); }
+  function heroSchedule() { setTimeout(step, 3500); }
 
   // ----- 좋은 찬양: 창 안에서 유튜브를 순서대로 재생 -----
   function buildPlaylist() {
@@ -1124,6 +1157,59 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   }
 
   document.getElementById('yt-next').addEventListener('click', playNext);
+
+  // ----- 좋은 찬양 화면: 흐름은 멈추고, 왼쪽은 사진 · 오른쪽은 좋은 글을 순서대로 보여줌 -----
+  let boardsActive = false;
+  let boardWins = [];
+  let boardTimers = [];
+  function makeBoardWin(pos, kind) {
+    const el = document.createElement('div');
+    el.className = 'hv';
+    heroEl.appendChild(el);
+    place(el, pos);
+    let idx = 0;
+    const first = itemsOf(kind);
+    el.replaceChildren(first.length ? buildItem(kind, first[0]) : placeholder());
+    const tick = () => {
+      if (!boardsActive) return;
+      const list = itemsOf(kind);
+      if (list.length) {
+        idx = (idx + 1) % list.length;
+        el.style.opacity = 0;
+        boardTimers.push(setTimeout(() => {
+          if (!boardsActive) return;
+          el.replaceChildren(buildItem(kind, itemsOf(kind)[idx % itemsOf(kind).length]));
+          el.style.opacity = 1;
+        }, 700));
+      }
+      boardTimers.push(setTimeout(tick, 3500));
+    };
+    boardTimers.push(setTimeout(tick, 3500));
+    return { el };
+  }
+  function enterMusicBoards() {
+    boardsActive = true;
+    items.forEach(it => it.el.remove());
+    items = [];
+    boardWins = [makeBoardWin(0, 'photo'), makeBoardWin(2, 'article')];
+  }
+  function leaveMusicBoards() {
+    boardsActive = false;
+    boardTimers.forEach(clearTimeout);
+    boardTimers = [];
+    boardWins.forEach(w => w.el.remove());
+    boardWins = [];
+    items = [];
+    if (document.body.classList.contains('pane-view')) return;
+    initHero();
+  }
+  new MutationObserver(() => {
+    const on = document.body.classList.contains('music-view');
+    const pane = document.body.classList.contains('pane-view');
+    if (on && !boardsActive) enterMusicBoards();
+    else if (!on && boardsActive) leaveMusicBoards();
+    else if (!on && !pane && !boardsActive && items.length === 0 && heroEl.clientWidth) initHero();
+  }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   document.getElementById('list-btn').addEventListener('click', () => showPane('music', true));
   window.addEventListener('resize', layoutAll);
   // 내용 창을 한 번만 옮겨 두면 메뉴 내용이 파란 메인 화면 안에 자리 잡습니다
@@ -1131,7 +1217,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   bindForm(document.getElementById('form-music'), 'music');
   loadMusic();
   initHero();
-  schedule();
+  heroSchedule();
   if (location.hash) openModal(location.hash.slice(1));
 </script>
 </body>
