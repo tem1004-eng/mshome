@@ -116,7 +116,13 @@
   .stage{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;height:280px}
   .slot{position:relative;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.1);box-shadow:0 12px 26px -14px rgba(0,0,0,.5);transition:opacity .75s var(--ease),transform .75s var(--ease)}
   .slot img{width:100%;height:100%;object-fit:cover;display:block}
-  .stage.out .slot{opacity:0;transform:scale(.97)}
+  .stage .slot{transition:transform .8s var(--ease),opacity .8s var(--ease)}
+  .stage .slot:nth-child(2){transition-delay:.08s}
+  .stage .slot:nth-child(3){transition-delay:.16s}
+  /* 왼쪽으로 흘러나가고 */
+  .stage.leave .slot{transform:translateX(-70px);opacity:0}
+  /* 오른쪽에서 들어오도록 자리를 옮긴 뒤(효과 없이) 제자리로 흘러옴 */
+  .stage.arrive .slot{transform:translateX(70px);opacity:0;transition:none}
   .stage.hide-1 .slot:nth-child(1){grid-column:span 3}
   .stage.hide-2 .slot{grid-column:span 1}
   .viewer-caption{position:relative;margin-top:14px;color:#e0ebff;text-align:center;font-weight:600;min-height:1.7em;transition:opacity .5s}
@@ -725,13 +731,16 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
 
   function next() {
     if (photos.length <= 1 || hovering) { schedule(); return; }
-    stage.classList.add('out');
+    stage.classList.add('leave');
     setTimeout(() => {
       pos = (pos + 1) % photos.length;
+      stage.classList.add('arrive');        // 오른쪽 바깥으로 옮겨 놓기
       paint();
-      stage.classList.remove('out');
+      void stage.offsetWidth;               // 위치를 먼저 확정
+      stage.classList.remove('leave');
+      stage.classList.remove('arrive');     // 오른쪽에서 왼쪽으로 흘러 들어옴
       schedule();
-    }, 750);
+    }, 800);
   }
 
   // 4~5초 사이 무작위 간격 (자연스럽게)
