@@ -51,9 +51,10 @@
   @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-24px) scale(1.06)}66%{transform:translate(-24px,18px) scale(.96)}}
   .hero .wrap{position:relative;z-index:1}
   .hero h1{margin:0 0 8px;font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:800;letter-spacing:-.01em;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.2)}
-  .hero h1 .word{display:inline-block;opacity:0;transform:translateY(24px);animation:wordUp .9s var(--ease) var(--d,0s) forwards,heartbeat 2.6s ease-in-out calc(var(--d,0s) + 1.4s) infinite}
+  .hero h1 .word{display:inline-block;opacity:0;transform:translateY(24px);animation:wordUp .9s var(--ease) var(--d,0s) forwards,wave 2.8s ease-in-out calc(1.6s + var(--w,0s)) infinite}
   @keyframes wordUp{to{opacity:1;transform:none}}
-  @keyframes heartbeat{0%,100%{transform:scale(1)}10%{transform:scale(1.06)}20%{transform:scale(1)}30%{transform:scale(1.04)}42%,100%{transform:scale(1)}}
+  /* 야구장 파도처럼: 글자마다 순서가 조금씩 늦게 시작해서 커졌다 작아지는 물결이 옆으로 지나갑니다 */
+  @keyframes wave{0%,58%,100%{transform:scale(1);color:#fff}24%{transform:scale(1.26);color:#ff5a1f}}
   .hero p{margin:0 auto;max-width:620px;color:#e0ebff;opacity:0;animation:fadeIn 1s .6s var(--ease) forwards}
   .hero .cta{opacity:0;animation:fadeIn 1s .9s var(--ease) forwards}
   @keyframes fadeIn{to{opacity:1}}
@@ -536,7 +537,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   const titleEl = document.getElementById('hero-title');
   const titleText = CHURCH.name + '에 오신 것을 환영합니다';
   const pieces = [...titleText].map((ch, i) =>
-    ch === ' ' ? ' ' : `<span class="word" style="--d:${0.05 * i}s">${ch}</span>`);
+    ch === ' ' ? ' ' : `<span class="word" style="--d:${0.05 * i}s;--w:${0.12 * i}s">${ch}</span>`);
   titleEl.innerHTML = pieces.join('');
 
   // 메뉴 첫 글자(교회소개)의 왼쪽 끝을 인사말 첫 글자 위치에 맞춥니다. 홈 버튼과는 겹치지 않게 합니다.
