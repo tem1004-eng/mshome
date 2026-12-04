@@ -59,6 +59,8 @@
   .hero h1 .sp:nth-child(3n){width:4px;height:4px;margin:-2px 0 0 -2px}
   @keyframes spark{0%{opacity:1;transform:translate(0,0) scale(1)}70%{opacity:.8}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
   [hidden]{display:none!important}
+  .about-intro{color:#111827;font-weight:700;font-size:1.08rem;line-height:1.85}
+  .about-pastor{color:#312e81;font-weight:800;font-size:1.05rem;margin-top:14px!important}
   .auth-box{display:flex;align-items:center;gap:6px;flex:none;flex-wrap:wrap}
   .auth-btn{padding:7px 12px;border-radius:12px;border:0;background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;font-family:inherit;font-weight:700;font-size:.85rem;cursor:pointer;white-space:nowrap}
   .auth-btn.ghost{background:#fff;color:var(--accent);border:1px solid #c7d2fe}
@@ -306,7 +308,7 @@
 <script>
 const CHURCH = {
   name: '구미문성교회',
-  pastor: '○○○ 담임목사',
+  pastor: '이명우 담임목사',
   intro: '구미문성교회는 말씀 위에 세워진 교회입니다. 예배와 기도, 교제와 섬김을 통해 하나님을 기쁘시게 하는 공동체를 지향합니다.',
   vision: '말씀 중심, 기도 중심, 사랑 중심의 교회',
   // 예배 시간 (표로 나옵니다)
@@ -390,8 +392,8 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   <div class="wrap">
     <h2 class="reveal">교회 소개</h2>
     <div class="card reveal d1">
-      <p><script>document.write(CHURCH.intro)</script></p>
-      <p class="muted"><script>document.write(CHURCH.pastor)</script></p>
+      <p class="about-intro"><script>document.write(CHURCH.intro)</script></p>
+      <p class="about-pastor"><script>document.write(CHURCH.pastor)</script></p>
     </div>
   </div>
 </div>
