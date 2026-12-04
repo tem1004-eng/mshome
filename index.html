@@ -28,7 +28,7 @@
   .brand:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 12px 24px -8px rgba(79,70,229,.6)}
   .brand svg{width:18px;height:18px;flex:none}
   nav{flex:1 1 0;min-width:0}
-  nav ul{list-style:none;display:flex;gap:6px;margin:0;padding:0;flex-wrap:wrap;justify-content:center;justify-content:safe center}
+  nav ul{list-style:none;display:flex;gap:6px;margin:0;padding:0;flex-wrap:wrap;justify-content:flex-start}
   nav a{position:relative;display:inline-block;padding:8px 14px;border-radius:12px;text-decoration:none;font-size:.9rem;font-weight:600;color:#fff;background:var(--c,var(--accent));box-shadow:0 4px 12px -6px var(--c,var(--accent));transition:transform .25s var(--ease),box-shadow .25s var(--ease),filter .25s}
   nav a:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 10px 20px -8px var(--c,var(--accent))}
   nav a.active{outline:2px solid var(--c);outline-offset:3px}
@@ -54,9 +54,6 @@
   .hero h1 .word{display:inline-block;opacity:0;transform:translateY(24px);animation:wordUp .9s var(--ease) var(--d,0s) forwards,heartbeat 2.6s ease-in-out calc(var(--d,0s) + 1.4s) infinite}
   @keyframes wordUp{to{opacity:1;transform:none}}
   @keyframes heartbeat{0%,100%{transform:scale(1)}10%{transform:scale(1.06)}20%{transform:scale(1)}30%{transform:scale(1.04)}42%,100%{transform:scale(1)}}
-  .hero h1 .pin-wrap{display:inline-block;position:relative}
-  .hero h1 .about-pin{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.8rem;font-weight:700;letter-spacing:0;text-shadow:none;color:#fff;text-decoration:none;padding:6px 14px;border-radius:999px;background:linear-gradient(135deg,var(--sky),var(--teal));box-shadow:0 6px 16px -6px rgba(14,165,233,.6);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
-  .hero h1 .about-pin:hover{transform:translateX(-50%) translateY(-2px);box-shadow:0 10px 22px -8px rgba(14,165,233,.7)}
   .hero p{margin:0 auto;max-width:620px;color:#e0ebff;opacity:0;animation:fadeIn 1s .6s var(--ease) forwards}
   .hero .cta{opacity:0;animation:fadeIn 1s .9s var(--ease) forwards}
   @keyframes fadeIn{to{opacity:1}}
@@ -317,6 +314,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
     </a>
     <nav>
       <ul>
+        <li><a href="#about">교회소개</a></li>
         <li><a href="#worship">예배안내</a></li>
         <li><a href="#today">오늘의 예배</a></li>
         <li><a href="#music">좋은 찬양</a></li>
@@ -539,10 +537,23 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   const titleText = CHURCH.name + '에 오신 것을 환영합니다';
   const pieces = [...titleText].map((ch, i) =>
     ch === ' ' ? ' ' : `<span class="word" style="--d:${0.05 * i}s">${ch}</span>`);
-  // 교회소개 버튼은 '구미' 두 글자 위에 얹습니다
-  pieces[0] = `<span class="pin-wrap">${pieces[0]}`;
-  pieces[1] = `${pieces[1]}<a class="about-pin" href="#about">교회소개</a></span>`;
   titleEl.innerHTML = pieces.join('');
+
+  // 메뉴 첫 글자(교회소개)의 왼쪽 끝을 인사말 첫 글자 위치에 맞춥니다. 홈 버튼과는 겹치지 않게 합니다.
+  const navEl = document.querySelector('header.site nav');
+  const brandEl = document.querySelector('header.site .brand');
+  function alignNav() {
+    const first = titleEl.querySelector('.word');
+    if (!first || !navEl || !brandEl || first.getBoundingClientRect().width === 0) return; // 인사말이 숨겨진 동안에는 건너뜀
+    navEl.style.marginLeft = '0px';
+    const minLeft = brandEl.getBoundingClientRect().right + 10;
+    const target = Math.max(first.getBoundingClientRect().left, minLeft);
+    const current = navEl.getBoundingClientRect().left;
+    navEl.style.marginLeft = (target - current) + 'px';
+  }
+  alignNav();
+  window.addEventListener('resize', alignNav);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignNav);
 </script>
 
 <script>
