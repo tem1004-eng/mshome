@@ -28,7 +28,7 @@
   .brand:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 12px 24px -8px rgba(79,70,229,.6)}
   .brand svg{width:18px;height:18px;flex:none}
   nav ul{list-style:none;display:flex;gap:6px;margin:0;padding:0;flex-wrap:wrap}
-  nav a{position:relative;display:inline-block;padding:8px 15px;border-radius:12px;text-decoration:none;font-size:.92rem;font-weight:600;color:#fff;background:var(--c,var(--accent));box-shadow:0 4px 12px -6px var(--c,var(--accent));transition:transform .25s var(--ease),box-shadow .25s var(--ease),filter .25s}
+  nav a{position:relative;display:inline-block;padding:8px 14px;border-radius:12px;text-decoration:none;font-size:.9rem;font-weight:600;color:#fff;background:var(--c,var(--accent));box-shadow:0 4px 12px -6px var(--c,var(--accent));transition:transform .25s var(--ease),box-shadow .25s var(--ease),filter .25s}
   nav a:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 10px 20px -8px var(--c,var(--accent))}
   nav a.active{outline:2px solid var(--c);outline-offset:3px}
   nav li:nth-child(1) a{--c:var(--indigo)}
@@ -37,9 +37,12 @@
   nav li:nth-child(4) a{--c:var(--rose)}
   nav li:nth-child(5) a{--c:var(--violet)}
   nav li:nth-child(6) a{--c:var(--sky)}
+  nav li:nth-child(7) a{--c:var(--green)}
+  nav li:nth-child(8) a{--c:var(--indigo)}
+  nav li:nth-child(9) a{--c:var(--rose)}
 
   /* ---------- 히어로 (움직이는 배경) ---------- */
-  .hero{position:relative;overflow:hidden;padding:84px 0 76px;text-align:center;color:#fff;background:linear-gradient(120deg,#312e81,#4f46e5,#0284c7,#0d9488);background-size:300% 300%;animation:gradientShift 14s ease infinite}
+  .hero{position:relative;overflow:hidden;padding:84px 0 120px;text-align:center;color:#fff;background:linear-gradient(120deg,#312e81,#4f46e5,#0284c7,#0d9488);background-size:300% 300%;animation:gradientShift 14s ease infinite}
   @keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
   .blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.45;pointer-events:none;animation:float 12s ease-in-out infinite}
   .blob.b1{width:260px;height:260px;background:#f59e0b;top:-70px;left:-60px}
@@ -53,6 +56,12 @@
   .hero p{margin:0 auto;max-width:620px;color:#e0ebff;opacity:0;animation:fadeIn 1s .6s var(--ease) forwards}
   .hero .cta{opacity:0;animation:fadeIn 1s .9s var(--ease) forwards}
   @keyframes fadeIn{to{opacity:1}}
+  .hero-viewers{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:900px;margin:34px auto 0}
+  .hv{position:relative;height:240px;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:2px solid rgba(255,255,255,.4);box-shadow:0 26px 44px -22px rgba(0,0,0,.6);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+  .hv:hover{transform:translateY(-6px);box-shadow:0 34px 52px -24px rgba(0,0,0,.65)}
+  .hv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s var(--ease),transform 1.4s var(--ease)}
+  .hv img.fade{opacity:0;transform:scale(1.06)}
+  .hv .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#e0ebff;font-size:.92rem;font-weight:600}
   .hero .scroll-hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:26px;height:40px;border:2px solid rgba(255,255,255,.7);border-radius:14px;z-index:1}
   .hero .scroll-hint::after{content:'';position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:#fff;animation:dot 1.8s ease-in-out infinite}
   @keyframes dot{0%{opacity:0;transform:translateY(0)}50%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
@@ -74,9 +83,12 @@
   #worship h2::before{background:linear-gradient(var(--amber),var(--rose))}
   #today h2::before{background:linear-gradient(var(--sky),var(--teal))}
   #board h2::before{background:linear-gradient(var(--violet),var(--rose))}
+  #gallery h2::before{background:linear-gradient(var(--sky),var(--indigo))}
+  #articles h2::before{background:linear-gradient(var(--green),var(--teal))}
   #visit h2::before{background:linear-gradient(var(--green),var(--sky))}
   #contact h2::before{background:linear-gradient(var(--rose),var(--amber))}
   @keyframes bar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  h3.sub{margin:26px 0 12px;font-size:1.1rem;color:var(--accent)}
 
   .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 1px 2px rgba(16,24,40,.04);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
   .card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -22px rgba(30,58,95,.45);border-color:#c7d2fe}
@@ -95,9 +107,23 @@
   .reveal.d1{transition-delay:.1s}
   .reveal.d2{transition-delay:.2s}
   .reveal.d3{transition-delay:.3s}
-  .reveal.d4{transition-delay:.4s}
 
-  /* ---------- 게시판 ---------- */
+  /* ---------- 사진 뷰어 (파란 바탕, 세 장씩 자동 전환) ---------- */
+  .viewer{position:relative;background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#0ea5e9 100%);border-radius:22px;padding:24px;box-shadow:0 30px 50px -30px rgba(30,58,138,.7);overflow:hidden}
+  .viewer::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 0%,rgba(255,255,255,.18),transparent 45%);pointer-events:none}
+  .stage{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;height:280px}
+  .slot{position:relative;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.1);box-shadow:0 12px 26px -14px rgba(0,0,0,.5);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+  .slot img{width:100%;height:100%;object-fit:cover;display:block}
+  .stage.out .slot{opacity:0;transform:scale(.97)}
+  .stage.hide-1 .slot:nth-child(1){grid-column:span 3}
+  .stage.hide-2 .slot{grid-column:span 1}
+  .viewer-caption{position:relative;margin-top:14px;color:#e0ebff;text-align:center;font-weight:600;min-height:1.7em;transition:opacity .5s}
+  .viewer-empty{position:relative;color:#e0ebff;text-align:center;padding:90px 10px}
+  .dots{position:relative;display:flex;justify-content:center;gap:8px;margin-top:10px}
+  .dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .4s,transform .4s}
+  .dots span.on{background:#fff;transform:scale(1.3)}
+
+  /* ---------- 게시판 공통 ---------- */
   .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
   .tabs button{padding:8px 16px;border-radius:12px;border:1px solid #c7d2fe;background:#fff;color:var(--accent);cursor:pointer;font-family:inherit;transition:transform .2s var(--ease),all .2s}
   .tabs button:hover{transform:translateY(-2px);border-color:var(--indigo)}
@@ -108,12 +134,17 @@
   .post h3{margin:0 0 4px;font-size:1.05rem}
   .post .body{white-space:pre-wrap;margin:6px 0 0}
   .post a.file{color:var(--accent);font-weight:700}
+  .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .thumbs a{display:block;border-radius:14px;overflow:hidden;background:#eef2f8;aspect-ratio:4/3;box-shadow:0 1px 2px rgba(16,24,40,.06);transition:transform .3s var(--ease),box-shadow .3s}
+  .thumbs a:hover{transform:translateY(-4px);box-shadow:0 16px 26px -16px rgba(30,58,95,.5)}
+  .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
   form.write{display:grid;gap:10px;margin-top:18px}
   form.write input,form.write select,form.write textarea{font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;width:100%;transition:border-color .2s,box-shadow .2s}
+  form.write input[type=file]{padding:9px 10px}
   form.write input:focus,form.write select:focus,form.write textarea:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 4px rgba(79,70,229,.15)}
   form.write textarea{min-height:110px;resize:vertical}
   form.write .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  #board-msg{margin-top:8px;font-weight:700}
+  .msg{margin-top:8px;font-weight:700}
   footer{padding:30px 0 42px;color:var(--muted);font-size:.9rem;text-align:center;background:#fff;border-top:1px solid var(--line)}
 
   /* ---------- 맨 위로 버튼 ---------- */
@@ -125,8 +156,12 @@
   @media (max-width:640px){
     body{font-size:16px}
     section{padding:44px 0}
-    .hero{padding:60px 0 56px}
+    .hero{padding:60px 0 96px}
+    .hero-viewers{gap:8px}
+    .hv{height:150px;border-radius:14px}
     form.write .row{grid-template-columns:1fr}
+    .stage{height:190px;gap:8px}
+    .viewer{padding:14px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -169,15 +204,6 @@ const CHURCH = {
 // 게시판 웹 앱 주소 (Apps Script 배포 URL)
 const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxrNP7_L54tJErYABrWQJO-4ZJYG7JEc8KxTPiujW3QK3YZdw/exec';
 
-// 게시판 종류 (code.gs의 ALLOWED_BOARDS와 같아야 합니다)
-const BOARDS = [
-  { key: 'service',  name: '예배 안내' },
-  { key: 'bulletin', name: '주보' },
-  { key: 'photo',    name: '사진' },
-  { key: 'music',    name: '음악' },
-  { key: 'articles', name: '좋은 글' },
-  { key: 'files',    name: '파일 공유' }
-];
 </script>
 
 <header class="site" id="header">
@@ -191,9 +217,9 @@ const BOARDS = [
         <li><a href="#about">교회소개</a></li>
         <li><a href="#worship">예배안내</a></li>
         <li><a href="#today">오늘의 예배</a></li>
-        <li><a href="#board">게시판</a></li>
+        <li><a href="#gallery">사진</a></li>
+        <li><a href="#articles">좋은 글</a></li>
         <li><a href="#visit">오시는 길</a></li>
-        <li><a href="#contact">문의</a></li>
       </ul>
     </nav>
   </div>
@@ -206,9 +232,10 @@ const BOARDS = [
   <div class="wrap">
     <h1 id="hero-title"></h1>
     <p><script>document.write(CHURCH.vision)</script></p>
-    <div class="cta">
-      <a class="btn" href="#worship">예배 안내 보기</a>
-      <a class="btn ghost" href="#visit">오시는 길</a>
+    <div class="hero-viewers" id="hero-viewers">
+      <div class="hv"><span class="ph">사진 준비 중</span><img alt="" id="hv-0"></div>
+      <div class="hv"><span class="ph">사진 준비 중</span><img alt="" id="hv-1"></div>
+      <div class="hv"><span class="ph">사진 준비 중</span><img alt="" id="hv-2"></div>
     </div>
   </div>
   <div class="scroll-hint" aria-hidden="true"></div>
@@ -254,26 +281,56 @@ const BOARDS = [
   </div>
 </section>
 
-<section id="board">
+<!-- 사진 게시판 (파란 뷰어 + 사진 목록 + 올리기) -->
+<section id="gallery">
   <div class="wrap">
-    <h2 class="reveal">게시판</h2>
-    <div class="tabs reveal" id="board-tabs"></div>
-    <div class="card reveal d1">
-      <div id="board-list"><p class="muted">불러오는 중입니다...</p></div>
+    <h2 class="reveal">사진 게시판</h2>
+    <div class="viewer reveal" id="viewer">
+      <div class="stage" id="stage">
+        <div class="slot"><img alt=""></div>
+        <div class="slot"><img alt=""></div>
+        <div class="slot"><img alt=""></div>
+      </div>
+      <div class="viewer-caption" id="viewer-caption"></div>
+      <div class="dots" id="viewer-dots"></div>
     </div>
 
-    <h3 class="reveal" style="margin-top:30px;color:var(--accent)">글 쓰기</h3>
-    <form class="write reveal d1" id="write-form">
-      <select id="f-board"></select>
-      <input id="f-title" maxlength="120" placeholder="제목" required>
+    <h3 class="sub reveal">사진 모음</h3>
+    <div class="thumbs reveal" id="photo-list"><p class="muted">불러오는 중입니다...</p></div>
+
+    <h3 class="sub reveal">사진 올리기</h3>
+    <form class="write reveal d1" id="form-photo" data-board="photo">
+      <input class="f-title" maxlength="120" placeholder="사진 제목" required>
       <div class="row">
-        <input id="f-author" maxlength="40" placeholder="이름">
-        <input id="f-password" type="password" minlength="4" maxlength="30" placeholder="수정·삭제용 비밀번호 (4자 이상)" required>
+        <input class="f-author" maxlength="40" placeholder="이름">
+        <input class="f-password" type="password" minlength="4" maxlength="30" placeholder="수정·삭제용 비밀번호 (4자 이상)" required>
       </div>
-      <input id="f-link" maxlength="500" placeholder="링크 주소 (선택)">
-      <textarea id="f-body" maxlength="5000" placeholder="내용"></textarea>
+      <input class="f-file" type="file" accept="image/*" required>
+      <textarea class="f-body" maxlength="5000" placeholder="설명 (선택)"></textarea>
+      <div><button class="btn" type="submit">사진 올리기</button></div>
+      <div class="msg"></div>
+    </form>
+  </div>
+</section>
+
+<!-- 좋은 글 게시판 -->
+<section id="articles">
+  <div class="wrap">
+    <h2 class="reveal">좋은 글</h2>
+    <div class="card reveal d1">
+      <div id="articles-list"><p class="muted">불러오는 중입니다...</p></div>
+    </div>
+    <h3 class="sub reveal">글 올리기</h3>
+    <form class="write reveal d1" id="form-articles" data-board="articles">
+      <input class="f-title" maxlength="120" placeholder="제목" required>
+      <div class="row">
+        <input class="f-author" maxlength="40" placeholder="이름">
+        <input class="f-password" type="password" minlength="4" maxlength="30" placeholder="수정·삭제용 비밀번호 (4자 이상)" required>
+      </div>
+      <input class="f-link" maxlength="500" placeholder="출처 링크 (선택)">
+      <textarea class="f-body" maxlength="5000" placeholder="좋은 글 내용"></textarea>
       <div><button class="btn" type="submit">등록하기</button></div>
-      <div id="board-msg"></div>
+      <div class="msg"></div>
     </form>
   </div>
 </section>
@@ -290,19 +347,10 @@ const BOARDS = [
   </div>
 </section>
 
-<section id="contact">
-  <div class="wrap">
-    <h2 class="reveal">문의 · 헌금</h2>
-    <div class="card reveal d1">
-      <p>궁금하신 점은 교회로 전화 주세요.</p>
-      <p class="muted">헌금 계좌: <span id="bank"></span></p>
-    </div>
-  </div>
-</section>
-
 <footer>
   <div class="wrap">
     <div id="foot"></div>
+    <p class="muted" style="margin:8px 0 0">헌금 계좌: <span id="bank"></span></p>
   </div>
 </footer>
 
@@ -358,7 +406,6 @@ const BOARDS = [
     progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
     header.classList.toggle('scrolled', y > 10);
     toTop.classList.toggle('show', y > 400);
-
     let current = '';
     document.querySelectorAll('section[id]').forEach(sec => {
       if (y + 140 >= sec.offsetTop) current = sec.id;
@@ -373,124 +420,274 @@ const BOARDS = [
 </script>
 
 <script>
-  // ===== 게시판 =====
-  let currentBoard = BOARDS[0].key;
-  const tabs = document.getElementById('board-tabs');
-  const sel = document.getElementById('f-board');
-  const listEl = document.getElementById('board-list');
-  const msgEl = document.getElementById('board-msg');
+  // ===== 공통 게시판 함수 =====
+  const MAX_BYTES = 10 * 1024 * 1024;
 
-  BOARDS.forEach(b => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = b.name;
-    btn.dataset.key = b.key;
-    btn.onclick = () => selectBoard(b.key);
-    tabs.appendChild(btn);
-    const opt = document.createElement('option');
-    opt.value = b.key;
-    opt.textContent = b.name;
-    sel.appendChild(opt);
-  });
-
-  function selectBoard(key) {
-    currentBoard = key;
-    sel.value = key;
-    [...tabs.children].forEach(b => b.classList.toggle('on', b.dataset.key === key));
-    loadPosts();
+  async function fetchPosts(board) {
+    const res = await fetch(API_URL + '?board=' + encodeURIComponent(board));
+    const rows = await res.json();
+    if (!Array.isArray(rows)) throw new Error(rows.error || '응답 오류');
+    return rows;
   }
 
-  // 글 목록 (화면에 넣을 때는 textContent만 사용)
-  async function loadPosts() {
-    listEl.innerHTML = '<p class="muted">불러오는 중입니다...</p>';
-    try {
-      const res = await fetch(API_URL + '?board=' + encodeURIComponent(currentBoard));
-      const rows = await res.json();
-      if (!Array.isArray(rows)) throw new Error(rows.error || '응답 오류');
-      if (rows.length === 0) {
-        listEl.innerHTML = '<p class="muted">아직 올라온 글이 없습니다.</p>';
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result).split(',')[1]);
+      reader.onerror = () => reject(new Error('파일을 읽지 못했습니다'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // 글 등록 폼 묶기 (파일이 있으면 함께 보냅니다)
+  function bindForm(form, boardArg) {
+    const boardOf = typeof boardArg === 'function' ? boardArg : () => boardArg;
+    const msg = form.querySelector('.msg');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const fileInput = form.querySelector('.f-file');
+      const file = fileInput && fileInput.files[0];
+      msg.style.color = 'var(--muted)';
+      if (file && file.size > MAX_BYTES) {
+        msg.style.color = '#c0392b';
+        msg.textContent = '파일은 10MB 이하만 올릴 수 있습니다.';
         return;
       }
-      listEl.innerHTML = '';
-      rows.forEach((r, i) => {
-        const post = document.createElement('div');
-        post.className = 'post';
-        post.style.animationDelay = (i * 0.06) + 's';
-        const h3 = document.createElement('h3');
-        h3.textContent = r.title;
-        post.appendChild(h3);
-        const meta = document.createElement('div');
-        meta.className = 'muted';
-        const date = new Date(Number(r.createdAt));
-        meta.textContent = (r.author || '익명') + ' · ' +
-          date.toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul' });
-        post.appendChild(meta);
-        if (r.body) {
-          const body = document.createElement('p');
-          body.className = 'body';
-          body.textContent = r.body;
-          post.appendChild(body);
+      msg.textContent = '등록 중입니다...';
+      try {
+        const board = boardOf();
+        const payload = {
+          board,
+          title: form.querySelector('.f-title').value.trim(),
+          author: form.querySelector('.f-author') ? form.querySelector('.f-author').value.trim() : '',
+          password: form.querySelector('.f-password').value,
+          link: form.querySelector('.f-link') ? form.querySelector('.f-link').value.trim() : '',
+          body: form.querySelector('.f-body') ? form.querySelector('.f-body').value : ''
+        };
+        if (file) {
+          payload.fileData = await fileToBase64(file);
+          payload.fileType = file.type || 'application/octet-stream';
+          payload.fileName = file.name;
         }
-        if (r.link) {
-          const a = document.createElement('a');
-          a.href = r.link; a.target = '_blank'; a.rel = 'noopener';
-          a.className = 'file';
-          a.style.display = 'inline-block';
-          a.style.marginTop = '6px';
-          a.textContent = '링크 열기';
-          post.appendChild(a);
-        }
-        if (r.fileUrl) {
-          const f = document.createElement('a');
-          f.href = r.fileUrl; f.target = '_blank'; f.rel = 'noopener';
-          f.className = 'file';
-          f.style.display = 'block';
-          f.textContent = '첨부: ' + (r.fileName || '파일 받기');
-          post.appendChild(f);
-        }
-        listEl.appendChild(post);
-      });
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const out = await res.json();
+        if (!out.ok) throw new Error(out.error || '등록 실패');
+        msg.style.color = 'var(--green)';
+        msg.textContent = '등록되었습니다.';
+        form.reset();
+        if (board === 'photo') loadPhotos();
+        else if (board === 'articles') loadArticles();
+      } catch (err) {
+        msg.style.color = '#c0392b';
+        msg.textContent = '등록하지 못했습니다: ' + err.message;
+      }
+    });
+  }
+
+  function emptyNote(text) {
+    const p = document.createElement('p');
+    p.className = 'muted';
+    p.textContent = text;
+    return p;
+  }
+
+  // 글 카드 만들기 (텍스트는 textContent로만 넣습니다)
+  function postCard(r, i) {
+    const post = document.createElement('div');
+    post.className = 'post';
+    post.style.animationDelay = (i * 0.06) + 's';
+    const h3 = document.createElement('h3');
+    h3.textContent = r.title;
+    post.appendChild(h3);
+    const meta = document.createElement('div');
+    meta.className = 'muted';
+    meta.textContent = (r.author || '익명') + ' · ' +
+      new Date(Number(r.createdAt)).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul' });
+    post.appendChild(meta);
+    if (r.body) {
+      const body = document.createElement('p');
+      body.className = 'body';
+      body.textContent = r.body;
+      post.appendChild(body);
+    }
+    if (r.link) {
+      const a = document.createElement('a');
+      a.href = r.link; a.target = '_blank'; a.rel = 'noopener';
+      a.className = 'file';
+      a.style.display = 'inline-block';
+      a.style.marginTop = '6px';
+      a.textContent = '링크 열기';
+      post.appendChild(a);
+    }
+    if (r.fileUrl && !(r.fileType || '').startsWith('image/')) {
+      const f = document.createElement('a');
+      f.href = r.fileUrl; f.target = '_blank'; f.rel = 'noopener';
+      f.className = 'file';
+      f.style.display = 'block';
+      f.textContent = '첨부: ' + (r.fileName || '파일 받기');
+      post.appendChild(f);
+    }
+    return post;
+  }
+
+
+  // ===== 좋은 글 게시판 =====
+  const articlesList = document.getElementById('articles-list');
+  async function loadArticles() {
+    articlesList.innerHTML = '';
+    articlesList.appendChild(emptyNote('불러오는 중입니다...'));
+    try {
+      const rows = await fetchPosts('articles');
+      articlesList.innerHTML = '';
+      if (!rows.length) { articlesList.appendChild(emptyNote('아직 올라온 글이 없습니다.')); return; }
+      rows.forEach((r, i) => articlesList.appendChild(postCard(r, i)));
     } catch (err) {
-      listEl.innerHTML = '';
-      const p = document.createElement('p');
-      p.className = 'muted';
-      p.textContent = '게시글을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
-      listEl.appendChild(p);
+      articlesList.innerHTML = '';
+      articlesList.appendChild(emptyNote('게시글을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'));
+    }
+  }
+  bindForm(document.getElementById('form-articles'), 'articles');
+  loadArticles();
+</script>
+
+<script>
+  // ===== 사진 게시판: 뷰어 (세 장씩, 4~5초 간격 자동 전환) =====
+  const stage = document.getElementById('stage');
+  const slots = [...stage.querySelectorAll('.slot')];
+  const caption = document.getElementById('viewer-caption');
+  const dotsEl = document.getElementById('viewer-dots');
+  const viewerEl = document.getElementById('viewer');
+  const photoList = document.getElementById('photo-list');
+
+  let photos = [];   // 사진 게시글 (이미지)
+  let pos = 0;       // 현재 첫 번째 사진의 위치
+  let timer = null;
+  let hovering = false;
+
+  // 히어로의 세 뷰어창에 같은 순서로 사진을 넣습니다 (바뀔 때 살짝 페이드)
+  const heroImgs = [0, 1, 2].map(i => document.getElementById('hv-' + i));
+  function setHeroImg(img, url, title) {
+    if (!img.getAttribute('src')) {
+      img.src = url; img.alt = title;
+      return;
+    }
+    img.classList.add('fade');
+    setTimeout(() => { img.src = url; img.alt = title; img.classList.remove('fade'); }, 500);
+  }
+  function paintHero() {
+    const n = photos.length;
+    if (!n) return;
+    heroImgs.forEach((img, k) => {
+      const p = photos[(pos + k) % n];
+      setHeroImg(img, p.fileUrl, p.title);
+    });
+  }
+
+  // 세 칸에 현재 사진들을 넣습니다
+  function paint() {
+    const n = photos.length;
+    paintHero();
+    stage.classList.toggle('hide-1', n === 1);
+    stage.classList.toggle('hide-2', n === 2);
+    slots.forEach((slot, k) => {
+      const img = slot.querySelector('img');
+      if (k < Math.min(n, 3)) {
+        const p = photos[(pos + k) % n];
+        img.src = p.fileUrl;
+        img.alt = p.title;
+        slot.style.display = '';
+      } else {
+        slot.style.display = 'none';
+      }
+    });
+    caption.textContent = n ? photos[pos].title : '';
+    dotsEl.innerHTML = '';
+    if (n > 1) {
+      for (let i = 0; i < n; i++) {
+        const d = document.createElement('span');
+        if (i === pos) d.className = 'on';
+        dotsEl.appendChild(d);
+      }
     }
   }
 
-  // 글 등록 (Apps Script는 text/plain으로 보내야 CORS 문제가 없습니다)
-  document.getElementById('write-form').addEventListener('submit', async e => {
-    e.preventDefault();
-    const payload = {
-      board: sel.value,
-      title: document.getElementById('f-title').value.trim(),
-      author: document.getElementById('f-author').value.trim(),
-      password: document.getElementById('f-password').value,
-      link: document.getElementById('f-link').value.trim(),
-      body: document.getElementById('f-body').value
-    };
-    msgEl.style.color = 'var(--muted)';
-    msgEl.textContent = '등록 중입니다...';
-    try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      const out = await res.json();
-      if (!out.ok) throw new Error(out.error || '등록 실패');
-      msgEl.style.color = 'var(--green)';
-      msgEl.textContent = '등록되었습니다.';
-      e.target.reset();
-      selectBoard(payload.board);
-    } catch (err) {
-      msgEl.style.color = '#c0392b';
-      msgEl.textContent = '등록하지 못했습니다: ' + err.message;
-    }
-  });
+  function next() {
+    if (photos.length <= 1 || hovering) { schedule(); return; }
+    stage.classList.add('out');
+    setTimeout(() => {
+      pos = (pos + 1) % photos.length;
+      paint();
+      stage.classList.remove('out');
+      schedule();
+    }, 750);
+  }
 
-  selectBoard(currentBoard);
+  // 4~5초 사이 무작위 간격 (자연스럽게)
+  function schedule() {
+    clearTimeout(timer);
+    if (photos.length <= 1) return;
+    timer = setTimeout(next, 4000 + Math.random() * 1000);
+  }
+
+  viewerEl.addEventListener('mouseenter', () => { hovering = true; clearTimeout(timer); });
+  viewerEl.addEventListener('mouseleave', () => { hovering = false; schedule(); });
+
+  function showEmpty() {
+    stage.style.display = 'none';
+    caption.textContent = '';
+    dotsEl.innerHTML = '';
+    if (!document.getElementById('viewer-empty')) {
+      const e = document.createElement('div');
+      e.id = 'viewer-empty';
+      e.className = 'viewer-empty';
+      e.textContent = '아직 올라온 사진이 없습니다. 아래에서 사진을 올려 주세요.';
+      viewerEl.insertBefore(e, stage);
+    }
+  }
+
+  async function loadPhotos() {
+    photoList.innerHTML = '';
+    photoList.appendChild(emptyNote('불러오는 중입니다...'));
+    try {
+      const rows = await fetchPosts('photo');
+      const images = rows.filter(r => r.fileUrl && (r.fileType || '').startsWith('image/'));
+      photos = images;
+      pos = 0;
+
+      photoList.innerHTML = '';
+      if (!images.length) {
+        photoList.appendChild(emptyNote('아직 올라온 사진이 없습니다.'));
+      } else {
+        images.forEach(r => {
+          const a = document.createElement('a');
+          a.href = r.fileUrl; a.target = '_blank'; a.rel = 'noopener';
+          a.title = r.title;
+          const img = document.createElement('img');
+          img.src = r.fileUrl; img.alt = r.title; img.loading = 'lazy';
+          a.appendChild(img);
+          photoList.appendChild(a);
+        });
+      }
+
+      if (!images.length) { showEmpty(); return; }
+      const empty = document.getElementById('viewer-empty');
+      if (empty) empty.remove();
+      stage.style.display = '';
+      paint();
+      schedule();
+    } catch (err) {
+      photoList.innerHTML = '';
+      photoList.appendChild(emptyNote('사진을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'));
+      showEmpty();
+    }
+  }
+
+  bindForm(document.getElementById('form-photo'), 'photo');
+  loadPhotos();
 </script>
 </body>
 </html>
