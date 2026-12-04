@@ -934,7 +934,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   function schedule() {
     clearTimeout(timer);
     if (photos.length <= 1) return;
-    timer = setTimeout(next, 3500);
+    timer = setTimeout(next, 4200);
   }
 
   viewerEl.addEventListener('mouseenter', () => { hovering = true; clearTimeout(timer); });
@@ -1153,7 +1153,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
     items.push({ el, pos: 2 });
     heroSchedule();
   }
-  function heroSchedule() { setTimeout(step, 3500); }
+  function heroSchedule() { setTimeout(step, 4200); }
 
   // ----- 좋은 찬양: 창 안에서 유튜브를 순서대로 재생 -----
   function buildPlaylist() {
@@ -1254,9 +1254,9 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
           el.style.opacity = 1;
         }, 700));
       }
-      boardTimers.push(setTimeout(tick, 3500));
+      boardTimers.push(setTimeout(tick, 4200));
     };
-    boardTimers.push(setTimeout(tick, 3500));
+    boardTimers.push(setTimeout(tick, 4200));
     return { el };
   }
   function enterMusicBoards() {
