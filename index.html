@@ -443,7 +443,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
     </div>
 
     <h3 class="sub reveal">사진 모음</h3>
-    <div class="thumbs reveal" id="photo-list"><p class="muted">불러오는 중입니다...</p></div>
+    <div class="reveal" id="photo-list"><p class="muted">불러오는 중입니다...</p></div>
 
     <h3 class="sub reveal">사진 올리기</h3>
     <form class="write reveal d1" id="form-photo" data-board="photo">
@@ -452,7 +452,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
         <input class="f-author" maxlength="40" placeholder="이름">
         <input class="f-password" type="password" minlength="4" maxlength="30" placeholder="수정·삭제용 비밀번호 (4자 이상)" required>
       </div>
-      <input class="f-file" type="file" accept="image/*" required>
+      <input class="f-file" type="file" accept="image/*" multiple required>
       <textarea class="f-body" maxlength="5000" placeholder="설명 (선택)"></textarea>
       <div><button class="btn" type="submit">사진 올리기</button></div>
       <div class="msg"></div>
@@ -478,6 +478,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
         <input class="f-password" type="password" minlength="4" maxlength="30" placeholder="수정·삭제용 비밀번호 (4자 이상)" required>
       </div>
       <input class="f-link" maxlength="500" placeholder="출처 링크 (선택)">
+      <input class="f-file" type="file" accept="*/*" multiple>
       <textarea class="f-body" maxlength="5000" placeholder="좋은 글 내용"></textarea>
       <div><button class="btn" type="submit">등록하기</button></div>
       <div class="msg"></div>
@@ -667,16 +668,16 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const fileInput = form.querySelector('.f-file');
-      const file = fileInput && fileInput.files[0];
+      const files = fileInput ? [...fileInput.files] : [];
       if (form.dataset.youtube && !ytId(form.querySelector('.f-link').value.trim())) {
         msg.style.color = '#c0392b';
         msg.textContent = '유튜브 주소를 확인해 주세요. (예: https://youtu.be/...)';
         return;
       }
       msg.style.color = 'var(--muted)';
-      if (file && file.size > MAX_BYTES) {
+      if (files.some(f => f.size > MAX_BYTES)) {
         msg.style.color = '#c0392b';
-        msg.textContent = '파일은 10MB 이하만 올릴 수 있습니다.';
+        msg.textContent = '파일은 하나당 10MB 이하만 올릴 수 있습니다.';
         return;
       }
       msg.textContent = '등록 중입니다...';
@@ -690,10 +691,12 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
           link: form.querySelector('.f-link') ? form.querySelector('.f-link').value.trim() : '',
           body: form.querySelector('.f-body') ? form.querySelector('.f-body').value : ''
         };
-        if (file) {
-          payload.fileData = await fileToBase64(file);
-          payload.fileType = file.type || 'application/octet-stream';
-          payload.fileName = file.name;
+        if (files.length) {
+          payload.files = await Promise.all(files.map(async f => ({
+            fileData: await fileToBase64(f),
+            fileType: f.type || 'application/octet-stream',
+            fileName: f.name
+          })));
         }
         const res = await fetch(API_URL, {
           method: 'POST',
@@ -723,6 +726,15 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   }
 
   // 글 카드 만들기 (텍스트는 textContent로만 넣습니다)
+  // 게시물의 첨부 목록 (여러 장이면 photos, 한 개면 fileUrl)
+  function attachments(r) {
+    let list = [];
+    try { list = r.photos ? JSON.parse(r.photos) : []; } catch (e) { list = []; }
+    if (!list.length && r.fileUrl) list = [{ fileUrl: r.fileUrl, fileName: r.fileName, fileType: r.fileType }];
+    return list;
+  }
+  const isImage = a => (a.fileType || '').startsWith('image/');
+
   function postCard(r, i) {
     const post = document.createElement('div');
     post.className = 'post';
@@ -750,14 +762,30 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
       a.textContent = '링크 열기';
       post.appendChild(a);
     }
-    if (r.fileUrl && !(r.fileType || '').startsWith('image/')) {
+    const atts = attachments(r);
+    const imgs = atts.filter(isImage);
+    if (imgs.length) {
+      const grid = document.createElement('div');
+      grid.className = 'thumbs';
+      grid.style.marginTop = '10px';
+      imgs.forEach(a => {
+        const link = document.createElement('a');
+        link.href = a.fileUrl; link.target = '_blank'; link.rel = 'noopener';
+        const im = document.createElement('img');
+        im.src = a.fileUrl; im.alt = a.fileName || ''; im.loading = 'lazy';
+        link.appendChild(im);
+        grid.appendChild(link);
+      });
+      post.appendChild(grid);
+    }
+    atts.filter(a => !isImage(a)).forEach(a => {
       const f = document.createElement('a');
-      f.href = r.fileUrl; f.target = '_blank'; f.rel = 'noopener';
+      f.href = a.fileUrl; f.target = '_blank'; f.rel = 'noopener';
       f.className = 'file';
       f.style.display = 'block';
-      f.textContent = '첨부: ' + (r.fileName || '파일 받기');
+      f.textContent = '첨부: ' + (a.fileName || '파일 받기');
       post.appendChild(f);
-    }
+    });
     return post;
   }
 
@@ -880,27 +908,22 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
     photoList.appendChild(emptyNote('불러오는 중입니다...'));
     try {
       const rows = await fetchPosts('photo');
-      const images = rows.filter(r => r.fileUrl && (r.fileType || '').startsWith('image/'));
-      photos = images;
+      const withImgs = rows.filter(r => attachments(r).some(isImage));
+      photos = withImgs.map(r => {
+        const f = attachments(r).find(isImage);
+        return { title: r.title, fileUrl: f.fileUrl, fileType: f.fileType };   // 뷰어에는 첫 번째 사진만
+      });
       pos = 0;
       if (window.refreshHero) refreshHero();
 
       photoList.innerHTML = '';
-      if (!images.length) {
+      if (!withImgs.length) {
         photoList.appendChild(emptyNote('아직 올라온 사진이 없습니다.'));
       } else {
-        images.forEach(r => {
-          const a = document.createElement('a');
-          a.href = r.fileUrl; a.target = '_blank'; a.rel = 'noopener';
-          a.title = r.title;
-          const img = document.createElement('img');
-          img.src = r.fileUrl; img.alt = r.title; img.loading = 'lazy';
-          a.appendChild(img);
-          photoList.appendChild(a);
-        });
+        withImgs.forEach((r, i) => photoList.appendChild(postCard(r, i)));
       }
 
-      if (!images.length) { showEmpty(); return; }
+      if (!photos.length) { showEmpty(); return; }
       const empty = document.getElementById('viewer-empty');
       if (empty) empty.remove();
       stage.style.display = '';
