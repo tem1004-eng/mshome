@@ -1051,6 +1051,17 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   function geom(p) {
     const W = heroEl.clientWidth;
     const GAP = gapPx();
+    if (window.innerWidth < 640) {
+      // 스마트폰: 한 장씩 가운데에 크게 보이고, 앞뒤 창은 화면 밖에서 줄지어 대기합니다
+      const w = W * 0.84, H = w * 0.6;
+      let x;
+      if (p === 1) x = (W - w) / 2;
+      else if (p === 2) x = W + GAP;
+      else if (p === 0) x = -w - GAP;
+      else if (p === 3) x = W + GAP + w + GAP;
+      else x = -2 * w - 2 * GAP;
+      return { x, y: 0, w, h: H, H };
+    }
     const wS = (W - 2 * GAP) / 3.3;
     const wC = wS * 1.3;
     const H = wC * 0.6;
@@ -1139,7 +1150,9 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
 
   // 세 게시판의 최근 글을 번갈아 섞어서 한 줄로 만듭니다
   function buildQueue() {
-    const lists = ['photo', 'music', 'article'].map(k => itemsOf(k).slice(0, 8).map(r => ({ kind: k, r })));
+    // 스마트폰에서는 찬양·사진·좋은 글을 각각 한 개씩만 돌려 보여 줍니다
+    const cap = window.innerWidth < 640 ? 1 : 8;
+    const lists = ['photo', 'music', 'article'].map(k => itemsOf(k).slice(0, cap).map(r => ({ kind: k, r })));
     const q = [];
     const n = Math.max(...lists.map(l => l.length), 0);
     for (let i = 0; i < n; i++) lists.forEach(l => { if (l[i]) q.push(l[i]); });
