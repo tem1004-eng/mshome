@@ -56,8 +56,10 @@
   .hero p{margin:0 auto;max-width:620px;color:#e0ebff;opacity:0;animation:fadeIn 1s .6s var(--ease) forwards}
   .hero .cta{opacity:0;animation:fadeIn 1s .9s var(--ease) forwards}
   @keyframes fadeIn{to{opacity:1}}
-  .hero-viewers{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:900px;margin:34px auto 0}
-  .hv{position:relative;height:240px;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:2px solid rgba(255,255,255,.4);box-shadow:0 26px 44px -22px rgba(0,0,0,.6);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+  .hero-viewers{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:16px;width:100%;margin:40px 0 0}
+  .hv{position:relative;aspect-ratio:10/6;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:2px solid rgba(255,255,255,.4);box-shadow:0 26px 44px -22px rgba(0,0,0,.6);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+  .hv:first-child{border-left:0;border-radius:0 20px 20px 0}
+  .hv:last-child{border-right:0;border-radius:20px 0 0 20px}
   .hv:hover{transform:translateY(-6px);box-shadow:0 34px 52px -24px rgba(0,0,0,.65)}
   .hv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s var(--ease),transform 1.4s var(--ease)}
   .hv img.fade{opacity:0;transform:scale(1.06)}
@@ -109,7 +111,7 @@
   .reveal.d3{transition-delay:.3s}
 
   /* ---------- 사진 뷰어 (파란 바탕, 세 장씩 자동 전환) ---------- */
-  .viewer{position:relative;background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#0ea5e9 100%);border-radius:22px;padding:24px;box-shadow:0 30px 50px -30px rgba(30,58,138,.7);overflow:hidden}
+  .viewer{position:relative;background:var(--vbg,linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#0ea5e9 100%));transition:background .9s var(--ease);border-radius:22px;padding:24px;box-shadow:0 30px 50px -30px rgba(30,58,138,.7);overflow:hidden}
   .viewer::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 0%,rgba(255,255,255,.18),transparent 45%);pointer-events:none}
   .stage{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;height:280px}
   .slot{position:relative;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.1);box-shadow:0 12px 26px -14px rgba(0,0,0,.5);transition:opacity .75s var(--ease),transform .75s var(--ease)}
@@ -119,9 +121,11 @@
   .stage.hide-2 .slot{grid-column:span 1}
   .viewer-caption{position:relative;margin-top:14px;color:#e0ebff;text-align:center;font-weight:600;min-height:1.7em;transition:opacity .5s}
   .viewer-empty{position:relative;color:#e0ebff;text-align:center;padding:90px 10px}
-  .dots{position:relative;display:flex;justify-content:center;gap:8px;margin-top:10px}
-  .dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .4s,transform .4s}
-  .dots span.on{background:#fff;transform:scale(1.3)}
+  .dots{position:relative;display:flex;justify-content:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+  .dots button{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:var(--sw);cursor:pointer;padding:0;box-shadow:0 4px 10px -4px rgba(0,0,0,.45);transition:transform .25s var(--ease),box-shadow .25s}
+  .dots button:hover{transform:scale(1.18)}
+  .dots button.on{transform:scale(1.28);box-shadow:0 0 0 3px rgba(255,255,255,.55)}
+  .dots button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
   /* ---------- 게시판 공통 ---------- */
   .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
@@ -158,7 +162,10 @@
     section{padding:44px 0}
     .hero{padding:60px 0 96px}
     .hero-viewers{gap:8px}
-    .hv{height:150px;border-radius:14px}
+    .hv{border-radius:14px}
+    .hv:first-child{border-radius:0 14px 14px 0}
+    .hv:last-child{border-radius:14px 0 0 14px}
+    .hero-viewers{gap:8px}
     form.write .row{grid-template-columns:1fr}
     .stage{height:190px;gap:8px}
     .viewer{padding:14px}
@@ -232,11 +239,11 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   <div class="wrap">
     <h1 id="hero-title"></h1>
     <p><script>document.write(CHURCH.vision)</script></p>
-    <div class="hero-viewers" id="hero-viewers">
-      <div class="hv"><span class="ph">사진 준비 중</span><img alt="" id="hv-0"></div>
-      <div class="hv"><span class="ph">사진 준비 중</span><img alt="" id="hv-1"></div>
-      <div class="hv"><span class="ph">사진 준비 중</span><img alt="" id="hv-2"></div>
-    </div>
+  </div>
+  <div class="hero-viewers" id="hero-viewers">
+    <div class="hv"><span class="ph">사진 준비 중</span><img alt="" id="hv-0"></div>
+    <div class="hv"><span class="ph">사진 준비 중</span><img alt="" id="hv-1"></div>
+    <div class="hv"><span class="ph">사진 준비 중</span><img alt="" id="hv-2"></div>
   </div>
   <div class="scroll-hint" aria-hidden="true"></div>
 </div>
@@ -568,6 +575,29 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   let timer = null;
   let hovering = false;
 
+  // 가운데 뷰어 색 바꾸기 (아래 동그라미 버튼)
+  const THEMES = [
+    { name: '블루',     sw: '#2563eb', bg: 'linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#0ea5e9 100%)' },
+    { name: '틸',       sw: '#0d9488', bg: 'linear-gradient(135deg,#134e4a 0%,#0d9488 55%,#2dd4bf 100%)' },
+    { name: '바이올렛', sw: '#7c3aed', bg: 'linear-gradient(135deg,#4c1d95 0%,#7c3aed 55%,#c084fc 100%)' },
+    { name: '로즈',     sw: '#e11d48', bg: 'linear-gradient(135deg,#881337 0%,#e11d48 55%,#fb7185 100%)' },
+    { name: '앰버',     sw: '#d97706', bg: 'linear-gradient(135deg,#92400e 0%,#d97706 55%,#fbbf24 100%)' },
+    { name: '그린',     sw: '#16a34a', bg: 'linear-gradient(135deg,#14532d 0%,#16a34a 55%,#86efac 100%)' }
+  ];
+  THEMES.forEach((t, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.title = t.name + ' 색';
+    b.setAttribute('aria-label', t.name + ' 색으로 바꾸기');
+    b.style.setProperty('--sw', t.sw);
+    b.onclick = () => {
+      viewerEl.style.setProperty('--vbg', t.bg);
+      [...dotsEl.children].forEach(x => x.classList.toggle('on', x === b));
+    };
+    if (i === 0) b.classList.add('on');
+    dotsEl.appendChild(b);
+  });
+
   // 히어로의 세 뷰어창에 같은 순서로 사진을 넣습니다 (바뀔 때 살짝 페이드)
   const heroImgs = [0, 1, 2].map(i => document.getElementById('hv-' + i));
   function setHeroImg(img, url, title) {
@@ -605,14 +635,6 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
       }
     });
     caption.textContent = n ? photos[pos].title : '';
-    dotsEl.innerHTML = '';
-    if (n > 1) {
-      for (let i = 0; i < n; i++) {
-        const d = document.createElement('span');
-        if (i === pos) d.className = 'on';
-        dotsEl.appendChild(d);
-      }
-    }
   }
 
   function next() {
@@ -639,7 +661,6 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzYfPyZIB0O4SHoXsrGMnxr
   function showEmpty() {
     stage.style.display = 'none';
     caption.textContent = '';
-    dotsEl.innerHTML = '';
     if (!document.getElementById('viewer-empty')) {
       const e = document.createElement('div');
       e.id = 'viewer-empty';
